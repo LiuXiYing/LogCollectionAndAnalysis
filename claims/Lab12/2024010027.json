@@ -1,0 +1,33 @@
+{
+  "assignment_id": "Lab12",
+  "course_id": "log-collection-and-analysis",
+  "created_at": "2026-12-03T12:17:37.631142+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-12-03T02:11:36+00:00",
+  "files": [
+    {
+      "blob_sha": "14856d2b0de56defc66fbc3cc2bcc01d46410d6f",
+      "path": "2024010027李彤/Lab12/Lab12.md"
+    },
+    {
+      "blob_sha": "7362914ebbcc7b403c9aad4d6474e0750246f0cb",
+      "path": "2024010027李彤/Lab12/imgs/lab12-dns-fault.png"
+    },
+    {
+      "blob_sha": "7add2c32858d1154c75ee63cccd1fbf24cfa51ec",
+      "path": "2024010027李彤/Lab12/imgs/lab12-fix.png"
+    },
+    {
+      "blob_sha": "3c0e1ab58fc84563c036c5c26e3626df1b7f77da",
+      "path": "2024010027李彤/Lab12/imgs/lab12-probe-logs.png"
+    }
+  ],
+  "github_login": "L2006105",
+  "head_sha": "2a10748024f77e4b08603a477548b84d94fbb217",
+  "pr_number": 510,
+  "schema_version": 1,
+  "source_workflow_run_id": 47099151126,
+  "student_id": "2024010027",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
