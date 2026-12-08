@@ -1,0 +1,33 @@
+{
+  "assignment_id": "Lab12",
+  "course_id": "log-collection-and-analysis",
+  "created_at": "2026-12-08T08:07:03.138170+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-12-08T08:05:32+00:00",
+  "files": [
+    {
+      "blob_sha": "ee0614b3c7fbefd172981b308893e2b817f9eeb8",
+      "path": "2024010017陶正洪/Lab12/Lab12.md"
+    },
+    {
+      "blob_sha": "8408949c849216503f50c7cc95b977dd9374003d",
+      "path": "2024010017陶正洪/Lab12/imgs/lab12-dns-fault.png"
+    },
+    {
+      "blob_sha": "7da4a6cc813511ac5f30e822989a73dbd4756985",
+      "path": "2024010017陶正洪/Lab12/imgs/lab12-fix.png"
+    },
+    {
+      "blob_sha": "92bd503857299ccdafee21b1f6846841498aa1f9",
+      "path": "2024010017陶正洪/Lab12/imgs/lab12-probe-logs.png"
+    }
+  ],
+  "github_login": "TZH-lab",
+  "head_sha": "787684b912b31b9a167ffc76e636ab41fa3da1e9",
+  "pr_number": 531,
+  "schema_version": 1,
+  "source_workflow_run_id": 48016364592,
+  "student_id": "2024010017",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
