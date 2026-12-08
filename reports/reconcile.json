@@ -1,0 +1,14 @@
+{
+  "anomalies": [],
+  "checked": 1,
+  "finalized": 0,
+  "generated_at": "2026-12-08T06:50:10.170260+00:00",
+  "pending": [
+    {
+      "assignment_id": "Lab12",
+      "pr_number": 530,
+      "reason": "PR 仍未合并",
+      "student_id": "2024141036"
+    }
+  ]
+}
