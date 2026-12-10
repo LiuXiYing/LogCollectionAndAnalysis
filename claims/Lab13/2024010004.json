@@ -1,0 +1,33 @@
+{
+  "assignment_id": "Lab13",
+  "course_id": "log-collection-and-analysis",
+  "created_at": "2026-12-10T01:36:10.477430+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-12-10T01:32:15+00:00",
+  "files": [
+    {
+      "blob_sha": "2b4f5ed16ee7ae95fc16a679e52b1a74aa8a5f70",
+      "path": "2024010004王星彤/Lab13/Lab13.md"
+    },
+    {
+      "blob_sha": "bbe0d32170c9acfd3742e11dab18b0ce20463925",
+      "path": "2024010004王星彤/Lab13/imgs/lab13-502-fault.png"
+    },
+    {
+      "blob_sha": "a1b94cdc08159ac091307604798971705fa0af90",
+      "path": "2024010004王星彤/Lab13/imgs/lab13-fix.png"
+    },
+    {
+      "blob_sha": "ccb71814099242f59fbf280e40ec046548753590",
+      "path": "2024010004王星彤/Lab13/imgs/lab13-logs-loki.png"
+    }
+  ],
+  "github_login": "wang-xingtong",
+  "head_sha": "00aca367292d2a992c2d8097a413bc28f3787cfb",
+  "pr_number": 549,
+  "schema_version": 1,
+  "source_workflow_run_id": 48449250760,
+  "student_id": "2024010004",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
