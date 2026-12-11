@@ -30,17 +30,17 @@
     },
     "Lab12": {
       "deadline": "2026-12-11T00:00:00+08:00",
-      "finalized": 33,
+      "finalized": 34,
       "mode": "tiered",
-      "receipts": 34,
-      "scored": 33
+      "receipts": 35,
+      "scored": 34
     },
     "Lab13": {
       "deadline": "2026-12-18T00:00:00+08:00",
-      "finalized": 17,
+      "finalized": 20,
       "mode": "tiered",
-      "receipts": 17,
-      "scored": 17
+      "receipts": 20,
+      "scored": 20
     },
     "Lab2": {
       "deadline": "2026-09-17T23:59:59+08:00",
@@ -101,6 +101,6 @@
   },
   "course_id": "log-collection-and-analysis",
   "errors": 0,
-  "generated_at": "2026-12-10T08:54:10.683729+00:00",
+  "generated_at": "2026-12-11T10:17:42.970683+00:00",
   "schema_version": 1
 }
