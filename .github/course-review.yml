@@ -2,6 +2,7 @@ version: 1
 
 course:
   name: 日志收集与分析
+  id: log-collection-and-analysis
   timezone: Asia/Shanghai
   title_template: "[{student_id}{student_name}]{assignment_id}作业提交"
   submission_path_template: "{student_id}{student_name}/{assignment_id}"
@@ -10,17 +11,48 @@ course:
 features:
   auto_merge: true
   comment_review: true
-  close_late_pr: true
+  close_late_pr: false
   ai_review: true
   ai_feedback: true
   ocr_review: false
   vision_review: true
   metrics: true
+  grading: true
 
 defaults:
   min_nonempty_lines: 10
   allow_extra_files: false
   late_close_after_days: 7
+
+# 迟交不再阻止合并，只影响成绩上限（详见 course-pr-reviewer README）。
+# 制度上线前已发布的作业标注 legacy：不扣分、不虚构分数；新作业标注 tiered。
+grading:
+  storage:
+    branch: grades
+    schema_version: 1
+    write_receipts: true
+    # 合并后不在审核任务里重建报表：一次重建要读几百份收据，会吃掉
+    # GITHUB_TOKEN 的每小时额度。交给每日 grade-reconcile 或手工 grade export。
+    export_on_finalize: false
+  policy_version: 2026-fall-v1
+  defaults:
+    max_points: "10.00"
+    legacy:
+      record_completion: true
+      fixed_points: null
+    tiered:
+      grace:
+        enabled: true
+        hours: 48
+        require_substantive_snapshot: true
+      bands:
+        - { max_late_hours: 0, cap_percent: 100 }
+        - { max_late_hours: 48, cap_percent: 90 }
+        - { max_late_hours: 168, cap_percent: 75 }
+        - { max_late_hours: 336, cap_percent: 60 }
+        - { max_late_hours: 672, cap_percent: 40 }
+        - { max_late_hours: null, cap_percent: 20 }
+      after_final_accept: reject_merge
 
 ai:
   providers:
@@ -70,6 +102,8 @@ vision:
 assignments:
   Lab1:
     deadline: "2026-09-10T23:59:59+08:00"
+    grading:
+      mode: legacy
     required_files:
       - Lab1.md
       - imgs/lab1-vmware-version.png
@@ -94,6 +128,8 @@ assignments:
       - 截图必须是学生本人环境的电脑截图，终端截图需同时显示命令和输出，文字清晰可读。出现手机拍摄屏幕的反光、摩尔纹或明显倾斜时判为不合格。
   Lab2:
     deadline: "2026-09-17T23:59:59+08:00"
+    grading:
+      mode: legacy
     report_template: homework/Lab2/Lab2.md
     required_files:
       - Lab2.md
@@ -118,6 +154,8 @@ assignments:
       - lab2_journal_queries.png 应覆盖最近记录、指定时间范围、按严重程度筛选这 3 类必做查询的命令与关键输出。允许拼图和只保留长输出中的代表性记录；无匹配记录时保留真实提示即可，不要求启动周期或内核查询截图。
   Lab3:
     deadline: "2026-09-24T23:59:59+08:00"
+    grading:
+      mode: legacy
     report_template: homework/Lab3/Lab3.md
     required_files:
       - Lab3.md
@@ -140,3 +178,390 @@ assignments:
       - lab3_ssh_auth.png 应显示 3.1 节的查询命令（journalctl -u ssh --since 的时间范围查询，以及筛选 Accepted 与 Failed password 的 auth.log 查询，允许使用第七节的备用查询）及关键输出。两处输出合起来能辨认本人一次成功认证和一次失败认证即可，不要求每一处都同时出现两条记录；优先核对输出中能否辨认本人的用户名或来源地址。
       - lab3_dual_pipeline.png 应显示 3.2 节含本人学号姓名的 logger 命令，以及 journal 与 syslog 两处查询结果，且两处结果包含本人学号姓名。缺少 logger 命令或缺少其中一处查询结果时判为不合格。
       - 截图中的登录账号、主机名、来源 IP 应与报告正文的记录一致；出现明显矛盾（报告填写的账号与截图不同、报告把虚拟机自身地址当作来源 IP 等）应指出。日志时间与报告填写的时间存在差别但内容可对应时属合理差异，不判为不合格。
+  Lab4:
+    deadline: "2026-10-08T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab4/Lab4.md
+    required_files:
+      - Lab4.md
+      - imgs/lab4_rsyslog_conf.png
+      - imgs/lab4_target_practice.png
+      - imgs/lab4_verify.png
+      - imgs/lab4_logrotate_conf.png
+      - imgs/lab4_rotate_evidence.png
+    vision_files:
+      - imgs/lab4_rsyslog_conf.png
+      - imgs/lab4_target_practice.png
+      - imgs/lab4_verify.png
+      - imgs/lab4_logrotate_conf.png
+      - imgs/lab4_rotate_evidence.png
+    review_points:
+      - 任务 1 默认规则解读：3.1 节记录 /etc/rsyslog.d/ 下除 50-default.conf 外实际存在的 .conf 文件即可，不同镜像数量可能不同，按本人环境填写，列得不全不单独扣分。3.2 节两道自检题都应作答，只要方向正确就算完成：第 1 题指出没写 -p 走默认 user.notice、被 *.* 收进 syslog 即可，不要求同时说明 auth 规则只收 auth 与 authpriv；第 2 题指出 sshd 属 authpriv、被 *.*;auth,authpriv.none 里的 none 排除即可。答得简短、用词不精确但方向对，算完成。
+      - 任务 2 打靶观察表：第四节先猜表与观察表都建议填写。观察表落点应正确，即 case1 user.info 只进 syslog，case2 auth.info 只进 auth.log，case3 cron.info 只进 syslog，case4 local6.err 进 syslog 且此时没有专属文件。原因列用自己的话说明命中的规则即可，不要求引用规则原文；原因列留空或只写能、不能时判为不完整并在反馈中提醒。个别 case 落点写得不准确时指出即可，不据此判为不合格。学生环境若已有其他 local6 相关规则导致 case4 另有落点，如实说明后不判为不合格。
+      - 任务 3 新建 local6 通道：5.1 记录 ps -o user= -C rsyslogd 查到的运行用户即可，用其他方式确认或直接说明 rsyslogd 以 syslog 运行同样接受；若报告未提及目录需要调整属主，在反馈中提醒即可。5.2 规则文件应为 /etc/rsyslog.d/60-loglab-local6.conf，内容为 local6.* 指向 /var/log/loglab/local6.log，这两项是核心，写错或缺失才判为未完成。5.3 应执行 rsyslogd -N1 且无 error，systemctl status rsyslog 为 active。5.4 四处记录都建议填写，缺一两问时判为不完整并指出缺哪一问，不直接判为不合格；其中第 2 问说明同一条消息两处都有是因为同时命中 *.* 与新增的 local6 规则即可，答成因日志被复制一份虽不精确但落到命中多条规则即可。
+      - 任务 4 logrotate 配置与演练：6.2 配置块应包含 daily、rotate 7、missingok、notifempty、compress、create 0640 syslog adm 六项，缺其中一项时判为不完整并在反馈中指出，不直接判为不合格；但配置文件整体缺失或路径写错时判为未完成。6.3 应执行 logrotate -d；报出 parent directory has insecure permissions 后按讲义在配置块加 su syslog adm 即算处理正确。未报该提示而基础版配置中没有 su，不判为未完成。是否记录 dry-run 输出中认出 local6.log 不作强制要求。rotate 保留份数等数值按学生本人配置如实填写，不要求等于 7。
+      - 任务 5 轮转事故证据链：7.1 与 7.2 两次 ls -li 的 inode 编号都建议填写，看不出编号但明确说明轮转后 inode 变了也算通过；7.1 的先判断若只写了判断未回头对照，在反馈中提醒即可，不据此判为不合格。7.3 应说明 /proc 中 fd 仍指向旧文件且该文件已被删除，后缀是 .1 还是 .1.gz 不影响判定。7.5 记录手动发 HUP 后 test-2 出现在 local6.log 即可。7.6 提到新增 postrotate 与 endscript，或提到新增 su syslog adm、delaycompress 其中一项即可。7.7 记录 test-3 直接写入新的 local6.log。只手动发 HUP 而未把 postrotate 写进配置时，判为不完整并在反馈中说明原因（应把 postrotate 写入配置以固化闭环），不因此判整份作业不合格。
+      - 因果与结论边界：7.4 的原因说明落到进程仍持有旧 inode 的文件描述符、日志被写入已删除的文件即可，措辞不精确不扣分；把它写成 logrotate 把日志删除了、或文件权限被改导致写不进去时指出即可。不得把 deleted 现场解释成磁盘故障。仅凭一次轮转后文件为空就断定 rsyslog 服务异常或配置错误，属于超出证据的结论，应指出。报告未涉及的现象不要求补猜，写明未观察或未记录即可。
+      - 知识问答：第八节三题都应作答，每题 1 至 3 句。第 1 题说明 facility 表示日志类别、priority 表示严重程度，并指出 mail.err 匹配 err 及以上即可；只把两者写反时指出即可，答成只有 err 属不完整。第 2 题至少说出一个轮转理由即可（如单文件无限增长占用磁盘、旧日志不便归档清理、需要压缩与保留策略、便于按时间切分排查），说出两个及以上更好。第 3 题说明 -d 只演练不执行、-f 无视状态立即强制执行，并说明改完配置先 -d 是为了在不产生副作用的前提下确认配置被正确识别即可，不要求提到用 -f 试错的风险。
+      - 审核范围与合理差异：只审核第二节至第八节的必做填写与第十一节要求的 5 张截图。第十节选读内容（PRI 值、@ 与 @@ 与 stop、copytruncate、进阶阅读）不要求执行、填写或截图，报告中保留或删除都不影响合格判定，不得因缺少选读内容判为不合格；学生在必做内容之外额外做实验或分析可以接受，不因此加分。措辞不同、命令顺序调整、输出摘取方式不同都不扣分；主机名、用户名、IP、inode 编号、日志时间按学生本人环境填写，不要求与讲义示例一致。照抄讲义示例值（主机名 ubuntu、inode 262401、日期 Aug 17 等）而明显未核对本人输出时，记为未完成。
+      - 整体判定从宽：报告内容真实、核心步骤确实做过并能自证，即判为合格，不因个别记录栏留空、措辞不完整、输出夹带无关行而降级。严格判定只用于三种情况，即以示例值冒充本人结果、未新建 local6 通道、或未复现并修复轮转事故。反馈应逐条列出可改进之处，但未改进本身不构成不合格。
+    vision_review_points:
+      - 截图总要求：必须是学生本人环境的电脑截图，能看到命令和对应的输出或关键结果。允许合理拼图、裁剪无关区域、只保留长输出中的代表性记录。仅在手机拍摄屏幕，或截图中出现密码、私钥、访问令牌时判为不合格。窗口大小、终端配色、字体、中英文界面、排版不整齐、夹带少量无关输出，都不扣分，也不判为不合格；文字略有模糊但关键命令与结果仍可辨认时同样通过。
+      - lab4_rsyslog_conf.png：能看到 /etc/rsyslog.conf 或 /etc/rsyslog.d/50-default.conf 中至少一个文件的查看命令与内容即可通过；能辨认出一条分流规则（auth,authpriv.*、*.*;auth,authpriv.none、kern.* 任一）就足够。不要求两个文件都出现，也不要求出现 $IncludeConfig 或 imuxsock。用 cat、less 还是 nano 查看都不影响判定。
+      - lab4_target_practice.png：能看到至少三条 logger -p 命令，以及 syslog 或 auth.log 至少一处 grep 结果即可通过。四条命令或两处查询结果中缺一项时判为不完整并在反馈里指出缺哪一项，不直接判为不合格；允许只截取输出末尾若干行。
+      - lab4_verify.png：能看到 /var/log/loglab/local6.log 中的 msg=hello，以及 syslog 或 journalctl 中至少一处的同样结果即可通过。三处齐全更好，缺一处时判为不完整并指出缺哪一处，不直接判为不合格。未显示文件属主与权限的，在反馈中提醒即可，不据此判不合格。
+      - lab4_logrotate_conf.png：能看到 /etc/logrotate.d/loglab-local6 的配置内容即可通过；能一并给出 logrotate -d 的输出更好，但完全没有 dry-run 输出时只判为不完整并在反馈中提醒，不直接判为不合格。
+      - lab4_rotate_evidence.png：这是本实验的核心证据，应能辨认轮转前后的 inode 对比、deleted 现场、修复后 test-3 的结果。缺其中一项时判为不完整并明确指出缺哪一项。只有核心现象整体缺失（既看不出 inode 变化，也没有 deleted 现场）时才判为不合格；inode 编号是否逐个抄录不作要求。
+      - 报告与截图的一致性：不要求 inode 编号、日志时间、主机名逐字一致，方向一致即可（如报告称 inode 变了、截图中确实变了）。报告与截图出现明显矛盾（如报告称已用 postrotate 修复但截图仍停留在手动 HUP 的现场）时指出即可，不因此判不合格。拼图顺序与报告叙述顺序不同属合理差异。
+  Lab5:
+    deadline: "2026-10-15T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab5/Lab5.md
+    required_files:
+      - Lab5.md
+      - imgs/lab5_prepare.png
+      - imgs/lab5_loki.png
+      - imgs/lab5_alloy.png
+      - imgs/lab5_datasource.png
+      - imgs/lab5_explore.png
+    # 仅对本次新作业启用；已发布的 Lab1 至 Lab4 继续原有审核规则。
+    template_metrics:
+      enabled: true
+      report_file: Lab5.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab5_prepare.png
+      - imgs/lab5_loki.png
+      - imgs/lab5_alloy.png
+      - imgs/lab5_datasource.png
+      - imgs/lab5_explore.png
+    review_points:
+      - 任务 1：2.3 节应记录 Grafana、Loki、Alloy 的实际安装版本并确认 nginx 已安装；2.4 节应记录 rsyslog 为 active，并在 /var/log/syslog 中找到含本人学号、姓名、action=write_test 和 result=success 的测试日志。采用 logger -p user.notice -t lab3_read，经 Ubuntu 默认规则写入即可；本次不依赖 Lab4，不要求 local6 专用文件、分流规则或轮转修复，也没有另行要求回答 ELK 选型题。版本按学生实际输出填写，不固定为讲义编写时的版本。
+      - 任务 2：3.2 节应记录 Loki 服务 active、/ready 返回 ready 和数据目录 /var/lib/loki；如遇启动错误应说明处理，未遇到可写未遇到。只看到软件安装完成或服务 active 不能代替 ready 检查；刚启动时等待后恢复 ready 属正常情况。
+      - 任务 3 配置与权限：4.1 至 4.2 节应验证 alloy 用户能读取 /var/log/syslog 和 /var/log/auth.log；能说明 __path__ 决定读取路径、endpoint 中的 url 指向 Loki 接收地址、forward_to 将读到的日志交给 loki.write.local.receiver 发送即可，不要求背诵整个配置。
+      - 任务 3 实际查询：4.3 节应重新写入本人日志，通过 Loki API 查到 job=syslog、正文含本人学号姓名、lab3_read 和 action=write_test 的记录；用正文时间与本地最新一条对应，证明是新写入的记录。应记录实际 job 列表、本人日志原文，并回答结果为空时先检查什么。只有 status=success、只有 job 列表、或只查到旧日志不足以证明实时采集成功；不要求 lab=5 或 phase=platform 标记。
+      - 任务 4：5.1 至 5.2 节应完成 Loki 数据源连接测试，记录浏览器实际地址，说明 Windows 浏览器访问虚拟机 IP，而同一虚拟机里的 Grafana 访问 Loki 可用 127.0.0.1；Explore 应查到与 API 对应的本人日志并记录 job、host、filename，其中 job=syslog、filename=/var/log/syslog，host 按本人主机填写。
+      - 任务 5：第六节应记录按 result=success 筛选的实际结果，说明 job 选择来源、文字条件筛选内容，并查询 auth 中的 sudo 活动。6.3 表格应写出三条可复制的实际 LogQL 及结果摘要，分别查询本人 write_test 日志、本人 success 测试记录、sudo 活动；本人参数应已替换，不得只贴截图。不要求将同一条消息在 loglab 与 syslog 中对照，result=success 是学生自己写入的测试文本，不是平台判断操作成功。
+      - 知识问答：第七节三题应作答。第 1 题说明本地有日志而 API 没有时检查 Alloy 读取权限及发送配置或服务日志，API 有而网页没有时检查数据源、时间范围和查询条件；第 2 题分清 rsyslog 写本地文件、Alloy 读取发送、Loki 保存查询、Grafana 展示；第 3 题说明 job 和 HTTP 状态码通常取值较少，完整 URI 可能有大量不同值，全部作为标签会产生过多日志流。允许简短且含义正确的表达。
+      - 审核范围：只要求第二至七节的必做记录和第十节列出的五张截图。题目、说明、示例、选读内容及 Markdown 排版须保留，但第九节选读不要求执行、作答或截图；不得因选读未填写而判未完成。不要求 Dashboard、nginx 访问或错误日志、额外软件部署、专门配置 logrotate。平台与配置应保留供后续实验使用。
+      - 合理差异：主机名、IP、时间、版本和日志原文以本人真实环境为准，接受含义相同的正确命令及查询写法、代表性输出、简短解释和界面版本差异。以实际写入、采集和查询成功为核心，非关键记录不完整时明确提醒，不因与模板措辞不同判错。模板中的命令示例可以原样保留，只有在答案区把占位符或示例冒充本人结果时才判未完成；数量检查通过也不能代替内容审核。
+    vision_review_points:
+      - 截图总要求：使用学生本人环境的电脑截图，命令和关键结果清晰可辨，能认出本人账号、学号或主机信息。允许合理拼图、裁剪无关区域、只显示代表性输出，以及不同界面语言和主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。截图应与报告填写的结果一致。
+      - lab5_prepare.png 应显示 syslog 的查询命令、含本人学号姓名及 action=write_test 的测试日志和 Grafana、Loki、Alloy 的版本输出；nginx 安装结果可结合报告确认。无需 local6 文件或 Lab4 的配置截图。
+      - lab5_loki.png 应显示 Loki 服务状态检查及 active 输出，以及 /ready 请求和 ready 返回结果。只有安装输出不能代替这两项检查。
+      - lab5_alloy.png 应覆盖以 alloy 身份读取 syslog 和 auth.log 的验证、job 查询，以及含本人学号姓名和 action=write_test 的 API 日志结果。允许拼图或截取 JSON 关键部分；只有 success 或来源列表不能证明日志已经采集。日志时间应可与报告中的本地新记录对应。
+      - lab5_datasource.png 应显示 Loki 数据源名称、连接地址和连接测试成功的结果。lab5_explore.png 应显示 Loki 数据源、时间范围、实际 LogQL、本人 write_test 日志，以及展开的 job、host、filename 标签；允许通过拼图补全关键信息。
+  Lab6:
+    deadline: "2026-10-22T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab6/Lab6.md
+    required_files:
+      - Lab6.md
+      - imgs/lab6-fields.png
+      - imgs/lab6-explore.png
+      - imgs/lab6-count.png
+      - imgs/lab6-status.png
+      - imgs/lab6-dashboard.png
+    template_metrics:
+      enabled: true
+      report_file: Lab6.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab6-fields.png
+      - imgs/lab6-explore.png
+      - imgs/lab6-count.png
+      - imgs/lab6-status.png
+      - imgs/lab6-dashboard.png
+    review_points:
+      - 任务 1：3.1 节应记录 loki、grafana-server、alloy 三个服务均为 active，且 /ready 返回 ready。3.3 节应记录四个路径的实际返回码，即 / 与 /api/ok 为 200、/api/missing 与 /admin 为 404，并确认 access.log 中出现了对应访问记录。路径 /admin 不代表站点真的存在管理后台；报告把 404 当成故障、或把 scanner 字样当成真实扫描证据时，指出结论边界即可，不据此判不合格。
+      - 任务 2：4.1 节应记录循环实际运行轮数、实际使用的带本人学号的 User-Agent（loglab-scanner-学号/1.0）以及是否出现请求失败。一轮完整循环预期约 95 条请求，但 95 不是 access.log 总行数，统计读数与之不符属正常，不据此判错。4.2 节应记录查询本人流量的实际 LogQL（形如 {job="nginx_access"} |= "loglab-scanner-学号/1.0"），以及选中请求的路径、状态码 404 和 User-Agent。
+      - 任务 3：5.2 节必须粘贴本人实际访问日志原文，九行字段表（remote_addr、固定占位符 -、remote_user、time_local、request、status、body_bytes_sent、http_referer、http_user_agent）应全部填写，值取自该行原文，含义列用自己的话即可。沿用讲义示例（学号 20250001、17/Aug/2026 的示例行）冒充本人结果时记为未完成。error.log 一问应回答：为空不能推出没有发生访问，因为 404 是配置中 return 404 的预期响应，不保证写入 error.log。
+      - 任务 4 之 6.1：应记录 [5m] 与 [1m] 两条实际查询（外层 sum 包裹），各选一个时间点记下读数，并说明读数统计的是以该点为终点往前的窗口区间；应说明读数不一定等于 95 的原因（窗口未覆盖整轮、包含脚本检查和重复运行的请求等）。把窗口计数说成 QPS、或把曲线上各点相加当总请求数时指出即可。
+      - 任务 4 之 6.3、6.4：6.3 节应记录本人日志被 pattern 提取出的 method、uri、status、ua，并与手工拆解一致。6.4 节应记录按状态码分组的完整查询（sum by (status) 包裹 count_over_time、pattern、status != ""、__error__ = ""），并在产生流量的时段观察到 200 与 404 的曲线。第二问应说明 |= " 404 " 只判断整行正文是否出现该文本，正文其他位置的 404（如响应体字节数恰为 404）也会命中；解析后的 status = "404" 针对提取出的字段判断。6.5 节筛 4xx/5xx 的日志行查询只要求在 Explore 中验证，不另交截图。
+      - 任务 5：应记录 Dashboard 实际名称（Lab6-学号）以及重新打开后面板仍在；面板配置应填写标题“最近 5 分钟请求量”、实际 LogQL sum(count_over_time({job="nginx_access"}[5m]))、Time series 与 Range，并用一句话说明它回答的问题。查询的换行和空格差异不影响判定。
+      - 知识问答：第八节三题都应作答，每题 1 至 3 句。第 1 题说明 access.log 适合回答谁在何时访问了什么、返回什么状态码，error.log 适合回答为什么连接或配置出错、哪些运行环节异常，并说明 404 是配置中的预期行为，不保证 error.log 增加记录。第 2 题说明解析成字段后可按字段精确过滤和分组统计，正文包含 404 会误伤其他字段中的同串数字；不得把查询时解析说成已经为正文建立了索引。第 3 题说明 Explore 用于临时验证查询、Dashboard 保存查询与展示方式；重新打开时 Grafana 按当前数据源和时间范围实时查询，时段不含数据或数据源不可用时面板为空属正常，所以仍需检查。只答“能”或“不能”记为不完整。
+      - 审核范围：只审核第三节至第八节的必做填写与第十一节要求的 5 张截图。第十节选读内容（$__range 状态码占比、$__auto、查询时解析与采集时处理的选型、restore.sh、进阶阅读）不要求执行、填写或截图，保留或删除都不影响判定；不得因选读未填写而判未完成。题目、说明与报告结构应保留。
+      - 合理差异：主机名、IP、时间、学号、User-Agent、日志原文和曲线读数以本人真实环境为准；截图与报告数值方向一致即可，不逐字核对。仅以讲义示例冒充本人结果、未实际产生并查到本人流量、或未完成字段拆解与状态码统计时记为未完成；个别记录栏留空或措辞不完整在反馈中提醒，不判不合格。
+    vision_review_points:
+      - 截图总要求：使用学生本人环境的电脑截图，命令和关键结果清晰可辨，能认出本人账号、学号或主机信息。允许合理拼图、裁剪无关区域、只显示代表性输出，以及不同界面语言和主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。截图应与报告填写的结果一致。
+      - lab6-fields.png 应显示 3.3 节四个路径的请求与状态码（能辨认 200 与 404 即可）、本人 access.log 原文以及逐字段标注，可用终端与报告预览拼图；截图中的原文应与报告粘贴的行对应。
+      - lab6-explore.png 应显示实际流量循环命令，以及 Explore 中 Loki 数据源、时间范围、查询本人标记的 LogQL 和带本人学号 User-Agent 的日志结果；查询、时间范围和日志三者都要能辨认。
+      - lab6-count.png 应显示请求量统计查询（sum 包裹的 count_over_time）、显示时间范围和请求量曲线；两个窗口的结果拼接更好，只给出一个窗口但报告已说明窗口含义时也可通过。
+      - lab6-status.png 应显示按状态码分组的完整查询、时间范围和 200 与 404 的图例与曲线；pattern 展开的字段对照可以拼入，不单独强制。
+      - lab6-dashboard.png 应显示 Dashboard 名称（Lab6-学号）、时间范围、面板标题“最近 5 分钟请求量”和有实际内容的曲线，用于证明看板已保存。
+      - 报告与截图的一致性：曲线读数、时间点不要求与报告逐字一致，方向一致即可；报告与截图出现明显矛盾（如报告称查到本人标记但截图中缺少查询或结果）时指出即可，不因此判不合格。
+  Lab7:
+    deadline: "2026-10-29T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab7/Lab7.md
+    required_files:
+      - Lab7.md
+      - imgs/lab7-overview.png
+      - imgs/lab7-top-ip.png
+      - imgs/lab7-users.png
+      - imgs/lab7-lock-success.png
+      - imgs/lab7-ban.png
+    template_metrics:
+      enabled: true
+      report_file: Lab7.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab7-overview.png
+      - imgs/lab7-top-ip.png
+      - imgs/lab7-users.png
+      - imgs/lab7-lock-success.png
+      - imgs/lab7-ban.png
+    review_points:
+      - 任务 1（3.1–3.4 节）：能用 systemctl 和 curl 证明 Loki、Grafana、Alloy、SSH 正常；能看到 attack.sh 的真实执行输出；能在 {job="auth"} 中查到 Failed password 日志，并说明来源 IP 与目标用户。真实攻击可能因 sshd 提前拒绝 root 等原因少于 13 行，只要看到多个来源、多个用户名的连续失败即可；允许回退到 127.0.0.2/127.0.0.3。
+      - 任务 2（4.1–4.2 节）：能按来源 IP 聚合，默认 203.0.113.21 的失败数应多于 198.51.100.77；回退模式或 sshd 提前拒绝导致数字有差异时，以本人查询结果为准。能把聚合结果与原始日志、时间范围对应起来。
+      - 任务 3（5 节）：能把失败用户名分成 invalid user（如 admin、oracle、test）与真实用户（本人用户名、root），并说明哪类更危险；分类表应来自实际查询，不能照抄讲义。
+      - 任务 4（6 节）：能查到 {job="auth"} |= "temporarily locked" 为空，能用 faillock --user 或 grep -R pam_faillock 说明 Ubuntu 24.04 默认未启用 faillock；能指出这是防线缺口，而不是把“没有锁定行”当成查询错误。若学生做了 12.2 选读并出现真实锁定行，也可接受。
+      - 任务 5（7 节）：能用 Accepted 行回答“谁、从哪、何时”三问；默认成功登录来自宿主机（如 192.168.80.1），应判断为爆破未得手、成功登录另有解释；若确有外部来源的成功登录，按证据判断。结论要基于日志，不臆测。
+      - 任务 6（8 节）：能按“先 allow OpenSSH、再 allow 3000/tcp、最后 enable”的顺序启用 ufw，用 ufw deny from 封禁攻击 IP，并用 ufw status numbered 验证；实验后能 disable。只封一个 IP 或两个都封均可，但报告要写清。
+      - 知识问答（10 节）：三题齐全，能区分“单条失败”与“暴力破解”、说明来源 IP 聚合和账号锁定防线的作用；答案与本人日志一致。
+      - 审核范围：第三节至第八节为必做，第十节 3 题必答，第十三节 5 张截图必交；第十二节为选读，不要求执行或截图。报告缺少必做小节、核心查询或截图时按未完成处理。
+      - 合理差异：IP、时间、用户名、失败行数、是否回退到回环别名以本人环境为准；允许 sshd 提前拒绝 root、允许 13 次尝试少于 13 行、允许成功登录来自宿主机。不得把合成日志、旧版 Lab7-auth.log 或讲义示例当成本人真实攻击结果；不得声称完成了未实际执行的 faillock 选读。
+    vision_review_points:
+      - 截图总要求：使用学生本人环境的电脑截图，命令和关键结果清晰可辨，能认出本人账号、学号或主机信息。允许合理拼图、裁剪无关区域、只显示代表性输出，以及不同界面语言和主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。截图应与报告填写的结果一致。
+      - lab7-overview.png 应显示 {job="auth"} 的 Failed password 查询、时间范围和至少一行展开的标签（job、filename 或 detected_level）；日志必须是真实 sshd 失败行，不能是 Lab7-auth.log 或讲义示例。
+      - lab7-top-ip.png 应显示按来源 IP 聚合的 LogQL、时间范围和 203.0.113.21 与 198.51.100.77 的计数（回退模式下为 127.0.0.2/127.0.0.3），能与报告数字对应。
+      - lab7-users.png 应显示失败用户名查询、时间范围和 invalid user 与真实用户的分类结果；至少要能辨认 admin、oracle、test 和本人用户名或 root 中的多数。
+      - lab7-lock-success.png 应显示锁定检查（temporarily locked 查询为空，或 faillock/grep 的输出）以及 Accepted 成功登录行；两者可在同一张图中拼接，但要能辨认查询与结果。
+      - lab7-ban.png 应显示 ufw status numbered 中的封禁规则、以及实验后 ufw disable 或删除规则的证据；只显示封禁或只显示关闭都可接受，但报告要说明当前状态。
+      - 报告与截图的一致性：查询、IP、用户名、时间范围和结论方向应一致；报告称查到真实失败但截图缺少查询或结果、或把合成日志当真实攻击结果时指出即可，不因此判不合格。
+  Lab8:
+    deadline: "2026-11-05T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab8/Lab8.md
+    required_files:
+      - Lab8.md
+      - imgs/lab8-overview.png
+      - imgs/lab8-top-ip.png
+      - imgs/lab8-scanner.png
+      - imgs/lab8-paths.png
+      - imgs/lab8-timeline.png
+    template_metrics:
+      enabled: true
+      report_file: Lab8.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab8-overview.png
+      - imgs/lab8-top-ip.png
+      - imgs/lab8-scanner.png
+      - imgs/lab8-paths.png
+      - imgs/lab8-timeline.png
+    review_points:
+      - 任务 1（3.1–3.3 节）：应确认 loki、grafana-server、alloy、nginx 四个服务为 active，Loki 的 /ready 返回 ready；3.1 节的报告记录应写出 / 为 200、/admin 为 403、/.env 为 404；3.3 节应说明查询结果包含 3.2 节的正常请求，给出其来源 IP，并记录标签 job、filename、host。宿主机浏览器无法访问 8083 时，用两条 127.0.0.1 请求作对照并说明情况，同样算完成。
+      - 8083 站点由 nginx 的 return 指令生成，没有 WAF、应用或数据库参与判断。把 /admin 的 403 读成后台存在但被拦截、把 /login 的 400 读成注入被识别、把探测写成攻击成功时，指出结论边界即可，不据此判不合格。
+      - 任务 2（4.1–4.3 节）：4.3 节应粘贴一条来源为 203.0.113.50 的真实日志原文，并填满 4W1R 五格。Who 写来源地址与 UA 自报值，并说明该值由 curl -A 设置、不能认定真实工具；Result 写 400 并说明它只表示请求命中了对应 location。拿 127.0.0.1 的正常请求冒充攻击日志，或只写存在 sqlmap 扫描而不给原文时，记为未完成。
+      - 任务 3（5.1–5.2 节）：来源聚合中 203.0.113.50 应排在第一位，单次执行约 9 条；UA 聚合应出现 sqlmap/1.8 两条、Nikto/2.5.0 六条、Firefox UA 四条、Mozilla/5.0 一条。重复执行 web-attack.sh 会让计数累加，以本人查询结果为准，不要求等于 9。正常流量中出现 curl/8.x 时，报告说明了来源和用途即算合理。
+      - 任务 3（5.3–5.4 节）：路径与状态码表应覆盖 /、/api/orders、/admin、/login、/.env、/config.php.bak、/wp-login.php、/server-status 与路径穿越九行，次数按本人查询填写。路径穿越返回 404 或 400 都算正常。把敏感路径的 404 说成文件已泄露、把 403 说成漏洞存在时指出即可。5.4 节应说明只看 404 数量会漏掉来源集中度、路径特征、UA 与时间分布。
+      - 任务 4（6.1–6.2 节）：时间线应覆盖第一条攻击请求、请求最密集时段、最后一条攻击请求、是否存在敏感路径返回 200，以及正常请求出现的时间。结论从扫描未发现成功利用迹象、疑似利用成功、证据不足三项中选一，并写明证据边界。凭 sqlmap 的 UA 断定数据库被拖库，或声称已完成主机侧取证时，指出结论超出证据即可。
+      - 事件记录单（第七节）：各行都应填写，状态码分布只统计 203.0.113.50。被探测路径列够 5 个即算完成，处置建议写出封 IP、限速、WAF、告警中任一方向即可。个别行留空或措辞不完整时在反馈中提醒，不据此判不合格。
+      - 知识问答（第八节）：三题都应作答，每题 1 至 3 句。第 1 题应说明 UA 与 /.env 请求只能提供线索，判断成功还需响应内容、状态或大小异常、后续成功登录与主机侧证据；第 2 题应说明 404 可能是探测或配置固定返回，需结合来源、路径、频率与其他日志源；第 3 题应说出 UA 之外仍可用的特征，如来源集中度、路径数量、请求频率、参数特征与时间顺序。只答能或不能记为不完整。
+      - 审核范围：第三节至第八节为必做，第十一节 5 张截图必交。第十节选读（自定义 log_format、rt 与 ua 与 urt 字段、JSON 与 pattern 的取舍）不要求执行、作答或截图，未填选读不影响内容判定，报告仍应保留模板的章节结构。报告目录只应有 Lab8.md 与 imgs/ 下 5 张截图，不得复制 setup.sh、web-attack.sh、restore.sh、lablib.sh。
+      - 合理差异：IP、时间、UA、状态码、请求次数以本人真实环境为准；允许 9 条中有个别请求失败、允许重复执行后计数累加、允许宿主机浏览器的记录缺失、允许路径穿越返回 400 或 404、允许查询语句的换行与空格不同。照抄讲义示例的时间（19:09:55 至 19:10:05）与路径顺序、明显未核对本人日志时，记为未完成。
+      - 结论边界：本实验的日志来自 nginx access.log，只覆盖 HTTP 请求层。报告把 400、403、404 当成漏洞不存在的证明，或反过来当成入侵证据时，指出这类状态码只能说明请求命中了哪个 location；主机的文件、进程与网络连接状态不在本实验证据范围内。
+    vision_review_points:
+      - 截图总要求：使用学生本人虚拟机内的电脑截图，命令与关键结果清晰可辨，能认出主机名、时间范围或查询语句。允许合理拼图、裁剪无关区域、只保留代表性输出，以及不同界面语言与主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。不得把讲义示例日志当成本人结果。
+      - lab8-overview.png 应显示 {job="nginx_access"} |= "server_port=8083" 的查询、时间范围和至少一条真实访问日志，展开的标签能辨认 job、filename、host 中的多数。出现 Lab8-setup-check 的日志时判为不合格，说明自检排除规则未生效，应修复配置后重新采集。
+      - lab8-top-ip.png 应显示按来源 IP 聚合的查询与结果，能辨认 203.0.113.50 与 127.0.0.1 两项计数，并与报告数字方向一致。只有来源标签看不到计数、或结果为空时判为不完整，并指出缺哪一项。
+      - lab8-scanner.png 应显示按 UA 聚合或扫描器 UA 过滤的查询与结果，能辨认 sqlmap、Nikto 与正常浏览器 UA。三者缺一项时判为不完整并指出缺哪一项；用 sqlmap 与 Nikto 的过滤结果代替 UA 聚合时，报告写清查询内容即可。
+      - lab8-paths.png 应显示路径与状态码的查询或聚合表，至少能辨认 /admin 的 403、/.env 的 404、/login 的 400、/wp-login.php 的 404 中的多数。
+      - lab8-timeline.png 应按时间升序显示攻击时间线，能看出首条、末条与密集时段，并能辨认来源 203.0.113.50。只有单条日志、或看不到时间列时判为不完整。
+      - 报告与截图的一致性：IP、UA、状态码、时间范围与结论方向应一致，不要求逐字相同。报告称查到某个来源或路径而截图缺少对应结果、或截图明显是讲义示例时指出即可。核心证据整体缺失（既没有 8083 的日志查询结果，也没有来源聚合与时间线）时才判为不合格。
+  Lab9:
+    deadline: "2026-11-12T23:59:59+08:00"
+    grading:
+      mode: legacy
+    report_template: homework/Lab9/Lab9.md
+    required_files:
+      - Lab9.md
+      - imgs/lab9-loki-gap.png
+      - imgs/lab9-local-count.png
+      - imgs/lab9-alloy.png
+      - imgs/lab9-journal.png
+    template_metrics:
+      enabled: true
+      report_file: Lab9.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab9-loki-gap.png
+      - imgs/lab9-local-count.png
+      - imgs/lab9-alloy.png
+      - imgs/lab9-journal.png
+    review_points:
+      - 本实验为验证性实验：2.2 节和第七节已给出两段缺失的分布与结论，学生用实测数据逐项核对即可。报告中保留给定结论与证据表即算完整，不要求学生另写成因分析；实测值与给定结果不一致时，在“实测”栏注明差异并给出排查方向即可。
+      - 任务 1（3.1–3.3 节）：应确认 rsyslog、alloy、loki、grafana-server 为 active，Loki 的 /ready 返回 ready；3.2 节应写清 setup.sh 的阶段 A/B 动作、rsyslog 停启与 sed -i 删除文本记录，并在表中标出各动作的核对位置；3.3 节应给出 /var/log/auth.log* 的文件清单，以及当前文件与副本文件中的实验记录数。lab9a 的记录应主要在 auth.log.1 中，lab9b 在本机文本中应为 0；某条 grep -c 返回 0 属于预期，如实记录数值即算完成。
+      - 任务 2（4.1–4.3 节）：应给出按分钟统计或 absent_over_time 的查询，并记录约 1 分钟的空白区间；用 |= "lab9a" 查询应无结果，用 |= "lab9b" 查询应有 12 至 18 行。4.3 节应粘贴一条真实记录原文并填满 4W1R 五格；报告表中的预期/实测两列都应填写。
+      - 任务 3（5.1–5.3 节）：应区分当前文件与轮转文件，逐账号统计两个文件与 Loki 的记录数。预期 lab9a 在 auth.log.1 中约 12 至 18 行、在 auth.log 与 Loki 中无结果；lab9b 在本机两个文件中均为 0、在 Loki 中约 12 至 18 行；lab9bg 在两个文件中都有记录，Loki 条数可少于两个文件合计。5.3 节对照表应填写完整。
+      - 任务 4（6.1–6.4 节）：6.1 节应写出 __path__ 的实际内容，说明它只匹配 auth.log、不包含 .1；positions.yml 中的路径应只有 auth.log。6.2 节应在 journalctl 中查到 lab9a 与 lab9b 的记录，并在 journalctl -u alloy 中看到阶段 A 附近的 Stopped/Started。6.3 节的 inode、时间与大小作为辅助证据。6.4 节证据汇总表应填写完整。
+      - 任务 5（7.1–7.3 节）：两条结论已在 2.2 节和 7.1 节给出，学生只需填写两个时间区间并勾选核对表；结论一时间区间取 4.2 节的空白区间，结论二时间区间取 4.3 节表格中 lab9b 记录的首末时间。结论文字与证据边界不需要重写，报告中保留给定内容即算完成。
+      - 事件记录单（第八节）：给定内容已给出，实测/核对栏应填写本人环境中的时间与数值；各行应与 2.2、5.3、6.4 节一致。处置建议写出告警、完整性校验、集中采集、审计中的任一方向即可。
+      - 知识问答（第九节）：三题附参考答案，不要求学生另写作答；保留题目与参考答案即算完成。答案应说明停止采集器后从 positions 补读、create 与 copytruncate 的差异、以及两侧为空不能证明没有登录。
+      - 审核范围：第三节至第十一节为必做，4 张截图必交。原选读节（auditd 监控日志目录变更）已从模板删除，报告中不应再出现该节。报告目录只应有 Lab9.md 与 imgs 下 4 张截图，不得复制 setup.sh、restore.sh、lablib.sh。
+      - 合理差异：时间、条数、账号名、inode、positions 中的偏移以本人真实环境为准；允许 lab9bg 的条数与讲义不同、允许 grep -c 结果存在小幅差异、允许 Loki 中出现重复行（文件被改写后采集器可能重读）、允许空白区间长度在 40 秒至 2 分钟之间。照抄讲义示例的时间与条数、显著未核对本人日志时，记为未完成。
+      - 结论边界：本实验的日志来自 auth 流与 journald，不覆盖 syslog、nginx、内核日志与主机侧文件操作。报告把“Loki 无记录”写成“没有发生登录”，或把“本机文件无记录”写成“事件未发生”时，指出这类结论需要其他日志源支持即可，不据此判不合格。
+    vision_review_points:
+      - 截图总要求：使用学生本人虚拟机内的电脑截图，命令与关键结果清晰可辨，能认出主机名、时间范围或查询语句。允许合理拼图、裁剪无关区域、只保留代表性输出，以及不同界面语言与主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。不得把讲义示例的时间与条数当成本人结果。
+      - lab9-loki-gap.png 应显示按分钟统计或 absent_over_time 的查询、时间范围与结果，能辨认一段计数为 0 或明显偏低的区间。只有单条日志、看不到时间轴、或结果为空时判为不完整，并指出缺哪一项。
+      - lab9-local-count.png 应显示 ls -l /var/log/auth.log* 的输出，以及两个文件中 lab9a、lab9b、lab9bg 的 grep -c 结果。能看出 lab9a 在轮转文件中有记录、lab9b 在两个文件中都为 0 或缺失时视为完成。只显示文件清单、没有计数结果时判为不完整。
+      - lab9-alloy.png 应显示 loki.source.file 的 __path__ 配置，以及 positions.yml 中的路径与偏移。能辨认路径为 /var/log/auth.log 且不含 .1 时视为完成；只截其中一处时，报告文字说明了另一项即可。
+      - lab9-journal.png 应显示 journalctl 中 lab9b（或 lab9a）的会话记录，能辨认账号名与时间。结果为空、或只有命令没有输出时判为不完整。
+      - 报告与截图的一致性：时间、条数、账号名、缺口方向与结论应一致，不要求逐字相同。报告称某个账号在某文件中为 0 而截图显示有记录、或结论方向与来源对照表矛盾时指出即可。核心证据整体缺失（既没有平台空白区间，也没有本机文件计数）时才判为不合格。
+  Lab10:
+    deadline: "2026-11-19T23:59:59+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    report_template: homework/Lab10/Lab10.md
+    required_files:
+      - Lab10.md
+      - imgs/lab10-df-before.png
+      - imgs/lab10-service-failed.png
+      - imgs/lab10-du.png
+      - imgs/lab10-fix.png
+    template_metrics:
+      enabled: true
+      report_file: Lab10.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab10-df-before.png
+      - imgs/lab10-service-failed.png
+      - imgs/lab10-du.png
+      - imgs/lab10-fix.png
+    review_points:
+      - 任务 1（3.1–3.2 节）：应确认 loki、grafana-server、alloy、rsyslog 为 active，Loki 的 /ready 返回 ready；3.1 节应写出 setup.sh 创建 256MB loop 镜像、挂载到 /var/log/course-demo、放入 220MB filler.bin，并说明写入器尚未启动。3.2 节应给出启动前的 df -h、df -i、mount、ls -lh，Use% 应低于 100%，IUse% 应很低；若 3.2 节已经 100%，说明写入器被提前启动或上一次实验残留，应停止服务、运行 restore.sh 后重做。
+      - 任务 2（4.1–4.3 节）：应执行 sudo systemctl start course-logwriter.service，观察到约 20 至 40 秒后 df 到 100% 或 Avail 为 0，服务变为 failed。4.2 节应粘贴 journalctl 或 /var/log/course-logwriter.err 中的真实 No space left on device，并说明 tail -c 300 app.log 可能看到没有换行的截断行。4.3 节应执行真实 dd，得到 No space left on device，并删除 test 文件；dd 与 tail 不要求截图，写出实际输出即可。
+      - 任务 3（5.1–5.3 节）：du -sh 应显示 filler.bin 约 220MB、app.log 约 20 至 30MB，最大文件是 filler.bin；df -i 的 IUse% 应很低，报告应明确排除 inode 耗尽。5.3 节应运行 lsof +L1；本实验服务已退出，查不到记录属于正常，报告应说明该命令用于“df 满但 du 很小”的场景，不能因为结果为空就认为该问题不存在。
+      - 任务 3（5.4–5.5 节）：5.4 节应在 Grafana 中用 {job="syslog"} |= "course-logwriter" 或再加 |= "write failed" 查到真实记录，写出时间范围、条数，并展开至少一条日志确认 job、filename、host 标签。Loki 不要求截图，但报告必须给出查询语句、条数与一条真实时间。应说明 app.log 本身不在 Alloy 采集路径中，Loki 看到的是 logger 写入 syslog 的失败记录，两者互为补充。5.5 节应粘贴实际时间并填满 4W1R 五格；把讲义示例时间当成本人结果时记为未完成。
+      - 任务 4（6.1–6.5 节）：应先 stop 并 reset-failed，再删除 filler.bin、truncate app.log，df 的 Use% 应明显下降；随后用 dd 验证可写，test 文件约 1MB，删除后空间恢复。报告应写出“只重启服务会再次写满”的根因分析和至少三条预防措施。6.5 节应运行 restore.sh，并确认 mount 中不再有 course-demo。
+      - 知识问答（第七节）：两题都应作答，每题 3 至 5 句。第 1 题应区分 df -h 的块使用与 df -i 的 inode 使用，说明 du 用于定位具体文件，lsof +L1 用于“已删除但仍被打开”的情形，并解释 df 与 du 出现差异的原因；第 2 题应说明轮转条件不等于轮转执行时机（logrotate 由定时任务触发），并从轮转执行频率、日志保留数量、磁盘容量规划、容量与失败监控四个方面给出改进。
+      - 审核范围：第三节至第七节为必做，第十节 4 张截图必交。第九节选读（logrotate 配置、容量监控、失败计数查询）不要求执行、作答或截图，未填选读不影响内容判定，报告仍应保留模板的章节结构。报告目录只应有 Lab10.md 与 imgs 下 4 张截图，不得复制 setup.sh、restore.sh、lablib.sh。
+      - 合理差异：文件系统编号、inode 总数、filler.bin 与 app.log 的精确大小、写满所需时间、Use% 的取整结果以本人环境为准；允许 filler.bin 在 215 至 225MB 之间、app.log 在 18 至 32MB 之间、Use% 显示 99% 或 100%、服务退出码为 1、lsof +L1 为空、Loki 中出现重复行。照抄讲义示例的时间（如 19:10:01）和数值、明显未核对本人输出时，记为未完成。
+      - 结论边界：本实验的证据来自 df、du、journal、服务错误日志、syslog 与 Loki，只覆盖本机文件系统容量和该服务的写入行为，不等同于完整的磁盘取证。报告把“没查到 lsof +L1”写成“从未存在删除未释放”，或把“Loki 没查到”写成“写入器没有失败”时，指出证据边界即可，不据此判不合格。
+    vision_review_points:
+      - 截图总要求：使用学生本人虚拟机内的电脑截图，命令与关键结果清晰可辨，能认出主机名、挂载点与命令输出。允许合理拼图、裁剪无关区域、只保留代表性输出，以及不同界面语言与主题；不得使用手机拍屏，不得出现密码、私钥或访问令牌。不得把讲义示例的时间与数值当成本人结果。
+      - lab10-df-before.png 应显示启动写入器之前的 df -h、df -i、mount 和 ls -lh 结果，Use% 应低于 100%，能辨认 /var/log/course-demo 与约 220MB 的 filler.bin。若截图已经 100%，判为不完整，应说明需要按 3.2 节重做。
+      - lab10-service-failed.png 应显示 systemctl status 的 failed 状态，以及 journalctl 或 .err 中的 No space left on device。两者可在同一张图中拼接，但必须能辨认服务名与错误原文；只有 status 没有错误、或只有 echo 文本时判为不完整。tail -c 300 与 dd 的输出写在报告里即可，不要求单独截图。
+      - lab10-du.png 应显示 du -sh * 与 df -h 的对比，能辨认 filler.bin 是最大文件且 df 为 100% 或 Avail 为 0。只显示 df、没有 du 结果，或只显示 du、没有容量状态时判为不完整。
+      - lab10-fix.png 应显示修复后的 df -h（Avail 大于 0、Use% 明显下降）和 dd 成功写入约 1MB 的 test 文件。只有 df、没有 dd 验证，或 dd 仍报 No space left on device 时判为不完整。
+      - 报告与截图的一致性：文件系统、大小、百分比、时间、查询与结论方向应一致，不要求逐字相同。报告称已查到 Loki 记录而缺少查询语句与条数、或报告数值与截图明显矛盾时指出即可。核心证据整体缺失（既没有满之前的 df，也没有 ENOSPC 与修复验证）时才判为不合格。
+  Lab11:
+    deadline: "2026-11-27T00:00:00+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    report_template: homework/Lab11/Lab11.md
+    required_files:
+      - Lab11.md
+      - imgs/lab11-oom.png
+      - imgs/lab11-fix.png
+    template_metrics:
+      enabled: true
+      report_file: Lab11.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab11-oom.png
+      - imgs/lab11-fix.png
+    review_points:
+      - 任务 1（3.1–3.2 节）：记录本人虚拟机的 cgroup2fs、可用内存，以及启动前服务状态、MemoryMax、MemorySwapMax 和 OOMPolicy。128M 与 134217728 字节等价。说明每 0.2 秒申请 8 MiB、列表保留旧块，因此累计量约每秒增加 40 MiB。
+      - 任务 2（4.1–4.3 节）：应提供至少两条连续分配记录、最后一次成功分配的时间和累计量，以及服务 Result、ExecMainStatus 和同次内核 OOM 原文。用时间、受害 PID、进程名或服务路径关联记录。Result=signal 时，结合 SIGKILL 与内核 OOM 证据同样有效；单凭信号 9 不足以认定 OOM。
+      - 任务 2（4.4 节）：用 Lab5 的 Loki 数据源查询 syslog 流中的 course-memhog-result 退出摘要。报告应给出时间范围和 LogQL，用 host、服务名、时间和退出结果对应本次本机故障。若结果为空，接受实际的本地 syslog 与平台查询结果及分层排查记录。平台核对只审文字，不增加截图，不要求 Loki 保留内核 journal 全文。
+      - 任务 3（5.1–5.2 节）：优先填写退出时保存在服务 journal 中的 oom、oom_kill 和可用峰值。若读数缺失，记录查询结果与缺项，接受同次内核日志中的 cgroup 范围、受害进程和服务退出结果作为替代。时间线、4W1R 与证据应能对应；事后的 free 输出仅作辅助。
+      - 任务 4（6.1–6.3 节）：保留原服务与限额，使用固定长度队列，观察至少 10 秒并超过原故障所用时间。记录观察时长、累计分配量、当前用量、硬上限、active 状态和新运行的 oom_kill=0，解释累计申请量与当前驻留数据的差别，并记录清理后的服务状态。
+      - 综合思考（第七节）：说明提高无界程序的限额只会推迟触顶，合理容量需结合工作负载；给出可关联的两类日志、关联字段及一个能反映内存压力或 OOM 的监控指标。8.2 节选读无需操作、作答或截图。
+      - PID、具体时间、最后一次分配量和峰值按本人环境判定；不得要求复现固定 PID 或恰好分配 120 MiB。缺测按 5.1 节提供替代证据即视为完成，无需重跑。提交目录只含 Lab11.md 与 imgs 中的两张截图。基线、连续分配记录、计数及清理结果以报告文字或表格审核，无需另附截图。
+    vision_review_points:
+      - 允许把同一次运行的相关输出合理拼图。检查命令、服务名、日志时间或 PID 能否同报告对应；不同系统语言、日志分行和内存显示单位均可。
+      - lab11-oom.png 应有服务的失败或信号退出结果，以及同次内核 OOM 记录中的进程名和 PID。允许内核把约束和受害进程分多行显示。
+      - lab11-fix.png 应能看到修复后同一服务处于 active、内存硬上限仍为 128 MiB、当前用量低于上限，且新一次运行的 oom_kill 为 0。
+  Lab12:
+    deadline: "2026-12-11T00:00:00+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    report_template: homework/Lab12/Lab12.md
+    required_files:
+      - Lab12.md
+      - imgs/lab12-dns-fault.png
+      - imgs/lab12-probe-logs.png
+      - imgs/lab12-fix.png
+    template_metrics:
+      enabled: true
+      report_file: Lab12.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab12-dns-fault.png
+      - imgs/lab12-probe-logs.png
+      - imgs/lab12-fix.png
+    review_points:
+      - 准备与基线（3.2–3.3 节）：实验记录 1 应填齐默认路由网卡名、默认网关 IP、/etc/resolv.conf 链接目标与 nameserver 127.0.0.53、故障前 resolvectl status 中默认网卡的正常 DNS Servers、ping -c 2 223.5.5.5 丢包率与结果，以及 mirrors.tuna.tsinghua.edu.cn 解析出的 IPv4 地址。问题 1 应说明 127.0.0.53 是 systemd-resolved 的本地 stub 转发入口，/etc/resolv.conf 始终指向它而不会反映后台真正的上游 DNS，因此排查上游 DNS 需使用 resolvectl status。
+      - 任务 1（4.1–4.3 节）：实验记录 2 应给出实验起点 START、resolvectl status 中上游 DNS 变为 203.0.113.1、IP 层 ping -c 2 223.5.5.5 成功（排除整机断网）、解析层 resolvectl query 与 getent hosts 失败及非 0 退出码（常见 exit=1、2 或 124），以及应用层按域名 curl 失败（exit=6 或 124）与按 IP 访问 223.5.5.5 绕过 DNS 不再报主机名解析错误的对照结果。
+      - 任务 2（5.1–5.3 节）：实验记录 3 应记录 systemd-resolved 为 active (running)、默认 journal 不逐条记录单次域名查询失败、course-dns-probe.timer 状态（active (waiting)）与 NEXT 时间、/var/log/course-dns.log 中至少两条连续 status=FAIL 的时间与 rc 值（常见 rc=124 或 1），以及 /var/log/syslog 中一条 course-dns-probe 完整原文。问题 2 应说明向无响应保留地址 203.0.113.1 发 UDP 查询无回包导致重试超时而非立即 Connection refused，并结合 5.1 与 5.3 节说明仅看服务 active 不能确认 DNS 解析可用。
+      - 任务 3（6.1–6.2 节）：实验记录 4 应记录 Grafana 时间范围、筛选失败记录的完整 LogQL（如 {job="syslog"} |= "course-dns-probe" |= "status=FAIL"）、展开日志的 job="syslog"、filename="/var/log/syslog" 与本人 host、一条真实失败日志原文，以及 5 分钟窗口统计曲线（count_over_time(... [5m])）的最新读数与对应时间。故障持续不足 5 分钟时读数低于 10 属正常，按本人实测填写即可。
+      - 任务 4（7.1–7.4 节）：实验记录 5 应记录 FIX_START、7.1 节临时切换为 223.5.5.5 后解析恢复、持久修复后 99-course-bad-dns.conf 已删除且 resolvectl status 恢复正常上游 DNS、getent hosts 解析成功，以及探针日志从 status=FAIL 变为 status=OK 及对应时间。问题 3 应说明 resolvectl dns 仅修改运行时内存状态、重启后磁盘配置片段会重新生效，且只删文件不执行 resolvectl revert、重启服务与清缓存会残留手动 DNS 或旧缓存。实验记录 6 应记录 restore.sh 的主要输出、清理后 course-dns-probe.timer 为 inactive 及恢复后的上游 DNS。
+      - 任务 5（8.1–8.3 节）：8.1 时间线表与 8.2 的 4W1R 表应填写完整并与前文实测时间、主机名、网卡名、IP 及结果对应；8.3 实验结论与监控建议应结合实测说明故障位于 DNS 解析层、靠哪两组对比测试排除了整机断网，并给出生产环境下 DNS 监控采集项及触发告警的条件。
+      - 审核范围与合理差异：网卡名、网关 IP、上游 DNS、解析出的 IPv4、主机名、时间、退出码、按 IP curl 的具体 HTTP 状态码及 5 分钟计数读数均以本人真实环境为准；不得要求复现固定计数或固定 IP。照抄讲义示例时间（如 2026-12-10T14:20:05+08:00）冒充本人结果时记为未完成。10.2 节选读（resolvectl statistics、dig、tcpdump）不要求执行、作答或截图。报告须保留模板章节结构，提交目录只含 Lab12.md 与 imgs 下的 3 张截图，不得复制 setup.sh、restore.sh、lablib.sh。
+    vision_review_points:
+      - 截图须来自学生本人环境，使用电脑截图，文字清晰可读，允许合理拼图与裁剪无关区域，不同界面语言、终端配色与主题均可；严禁手机拍屏，不得出现密码、私钥或访问令牌。命令、时间、主机名、网卡和查询结果应与报告记录一致。
+      - lab12-dns-fault.png 应能看到故障状态下的 resolvectl status（含 203.0.113.1）、IP 层 ping 223.5.5.5 成功输出，以及 resolvectl query 或 getent hosts 解析失败输出。
+      - lab12-probe-logs.png 应能看到 /var/log/course-dns.log 中的 status=FAIL 记录、course-dns-probe.timer 状态，以及 Grafana Explore 查询 course-dns-probe 日志或 5 分钟统计曲线的画面（能辨认查询语句、时间范围与结果）；允许终端与浏览器拼图。
+      - lab12-fix.png 应能看到持久修复后的 resolvectl status（已不含 203.0.113.1 并恢复正常上游 DNS）、resolvectl query 与 getent hosts 成功解析出 IPv4 地址，以及 /var/log/course-dns.log 中变成 status=OK 的记录。
+  Lab13:
+    deadline: "2026-12-18T00:00:00+08:00"
+    grading:
+      mode: tiered
+      max_points: "10.00"
+    report_template: homework/Lab13/Lab13.md
+    required_files:
+      - Lab13.md
+      - imgs/lab13-502-fault.png
+      - imgs/lab13-logs-loki.png
+      - imgs/lab13-fix.png
+    template_metrics:
+      enabled: true
+      report_file: Lab13.md
+      characters: ['#', '-', '*', '`', '|', '>']
+      max_file_bytes: 200000
+    vision_files:
+      - imgs/lab13-502-fault.png
+      - imgs/lab13-logs-loki.png
+      - imgs/lab13-fix.png
+    review_points:
+      - '准备与基线（2.3 节）：实验记录 1 应填齐本人主机名、nginx/alloy/loki/grafana-server 为 active、Loki /ready 返回 ready、/etc/alloy/config.alloy 同时包含 nginx/access.log 与 nginx/error.log、部署前 nginx -t 通过，以及 8084 与 59999 均无监听。问题 1 应区分 500（后端内部错误）、502（代理连不上上游或上游返回非法响应）、503（服务不可用/限流维护）、504（上游响应超时），并说明连接上游被拒时请求未进入后端业务代码。'
+      - '任务 1（3.1–3.2 节）：实验记录 2 应给出查询起点 START、nginx -T 中 8084 站点指向 proxy_pass http://127.0.0.1:59999、ss -ltnp 显示 8084 由 nginx 监听而 59999 无监听、course-backend.service 为 inactive (dead)、经 8084 curl 返回 HTTP/1.1 502 Bad Gateway（带 Server: nginx 头，exit=0），以及直连 59999 报 Connection refused 且退出码为 exit=7 的双路径对照结果。'
+      - '任务 2（4.1–4.3 节）：实验记录 3 应粘贴本机 /var/log/nginx/error.log 中含 connect() failed (111: Connection refused) 与 upstream: "http://127.0.0.1:59999/" 的真实原文、/var/log/nginx/access.log 对应时刻含 502、server_port=8084、upstream=127.0.0.1:59999 的真实原文，以及 course-backend.service 在 START 之后 journal 无记录（-- No entries --）的交叉结果。问题 2 应说明 access.log 记录请求对外结果与流量摘要（502），error.log 记录连接上游失败的底层原因（111: Connection refused 与具体上游地址），排查 502 时需结合使用。'
+      - '任务 3（5.2–5.3 节）：实验记录 4 应记录 Grafana 时间范围、查询 nginx_error 的 LogQL（如 {job="nginx_error"} |= "59999" 或 |= "connect() failed"）及一条真实原文、展开日志看到的 job、filename、host 标签值、筛选 8084 的 502 记录用的完整 LogQL（如 {job="nginx_access"} |= "server_port=8084" |= " 502 "），以及 5 分钟统计曲线 count_over_time(... [5m]) 的读数与对应时间。若个别同学环境缺少 nginx_error 采集，应给出本机排错记录，不得凭空伪造查询结果。'
+      - '任务 4（6.1–6.4 节）：实验记录 5 应记录 FIX_START、保持代理配置不变启动 course-backend.service 后变为 active (running)、ss 显示 127.0.0.1:59999 由 python3 监听、直连 59999 与经 8084 均返回 200 OK 与 course backend ok、access.log 出现 200 与 us=200、后端 journal 记到请求，以及停止 course-backend.service 后 59999 无监听且经 8084 重新返回 502 Bad Gateway 的反向验证结果。问题 3 应给出后端在运行但仍 502 的至少两种合理原因（如监听端口或 IP/IPv6 地址不匹配、后端处理请求中途崩溃断开、响应头畸形或缓冲区限制、权限或防火墙问题等）及对应检查方法。实验记录 6 应记录 restore.sh 输出、清理后 nginx 仍为 active 且 8084/59999 已释放。'
+      - '任务 5（7.1–7.3 节）：7.1 时间线表与 7.2 的 4W1R 表应填写完整并与前文实测时间、主机名、端口、状态码和退出码对应；7.3 实验结论与监控建议应说明根因是上游未监听 127.0.0.1:59999（排除 nginx 自身故障和后端 500），并给出至少三条防止上游异常退出无人发现或发布漏启的具体措施（如主动健康检查、5xx/connect() failed 监控告警、发布前探活等）。'
+      - '审核范围与合理差异：主机名、时间、PID、连接编号、nginx 版本号、响应字节数（如 157 或 559）、us 字段（502 或 -）及 5 分钟 502 计数读数均以本人真实环境为准；不得要求复现固定计数或固定字节数。照抄讲义示例时间（如 2026/12/17 14:21:03 或 17/Dec/2026:14:21:03）与示例 PID 12345 冒充本人结果时记为未完成。10.4 节选读（主动健康检查、proxy_next_upstream、5xx 告警与发布前探活）不要求执行、作答或截图。报告须保留模板章节结构，提交目录只含 Lab13.md 与 imgs 下的 3 张截图，不得复制 setup.sh、restore.sh、backend.py、lablib.sh。'
+    vision_review_points:
+      - '截图须来自学生本人环境，使用电脑截图，文字清晰可读，允许合理拼图与裁剪无关区域，不同界面语言、终端配色与主题均可；严禁手机拍屏，不得出现密码、私钥或访问令牌。主机名、时间、端口、状态码和查询结果应与报告记录一致。'
+      - 'lab13-502-fault.png 应能看到 8084 反代配置（含 proxy_pass http://127.0.0.1:59999）、ss 端口监听对比（8084 有 nginx 监听、59999 无监听）、经 8084 curl 返回 502 Bad Gateway，以及直连 59999 报 Connection refused（exit=7）。'
+      - 'lab13-logs-loki.png 应能看到本机 /var/log/nginx/error.log 中的 connect() failed (111: Connection refused) 与 127.0.0.1:59999、/var/log/nginx/access.log 中的 502 与 server_port=8084 / upstream=127.0.0.1:59999，以及 Grafana Explore 查询 nginx_error 或 nginx_access 日志/统计曲线的画面（能辨认查询语句、时间范围与结果）；允许终端与浏览器拼图。'
+      - 'lab13-fix.png 应能看到启动 course-backend.service 后 ss 显示 127.0.0.1:59999 由 python3 监听、直连 59999 与经 8084 均返回 200 OK（course backend ok）、access.log 出现 200 记录，以及停掉后端后 8084 再次返回 502 Bad Gateway 的反向验证输出。'
+  Final:
+    deadline: "2027-01-01T00:00:00+08:00"
+    grading:
+      mode: strict
+    required_files:
+      - Final.zip
+    max_file_bytes: 31457280
+    min_nonempty_lines: 0
+    allow_extra_files: false
+    ai_review: false
+    vision_review: false
