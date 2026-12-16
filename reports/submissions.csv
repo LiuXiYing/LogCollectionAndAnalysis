@@ -1,7 +1,10 @@
 ﻿course_id,student_id,github_login,assignment_id,mode,pr_number,review_status,deadline,effective_submission_at,late_seconds,grace_applied,cap_percent,max_points,awarded_points,record_status,rule_version
+log-collection-and-analysis,2024010008,hecheng-long,Final,strict,580,PASS,2027-01-01T00:00:00+08:00,2026-12-15T23:38:00+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010025,hakiii123,Final,strict,569,PASS,2027-01-01T00:00:00+08:00,2026-12-14T17:06:16+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010030,YangLi-0612,Final,strict,566,PASS,2027-01-01T00:00:00+08:00,2026-12-13T23:31:11+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010032,2024010032,Final,strict,556,PASS,2027-01-01T00:00:00+08:00,2026-12-10T14:05:59+08:00,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005133,Faye1121,Lab1,legacy,597,PASS,2026-09-10T23:59:59+08:00,2026-12-16T17:06:00+08:00,8355961,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab1,legacy,589,PASS,2026-09-10T23:59:59+08:00,2026-12-16T11:17:16+08:00,8335037,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -39,6 +42,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab1,legacy,0,BACKFILL,2026-0
 log-collection-and-analysis,2024010038,azsx63,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab1,legacy,0,BACKFILL,2026-09-10T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab10,tiered,593,PASS,2026-11-19T23:59:59+08:00,2026-12-16T12:47:20+08:00,2292441,False,40,10.00,4.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab10,tiered,425,PASS,2026-11-19T23:59:59+08:00,2026-11-12T16:54:33+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab10,tiered,439,PASS,2026-11-19T23:59:59+08:00,2026-11-18T23:40:33+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab10,tiered,452,PASS,2026-11-19T23:59:59+08:00,2026-11-19T09:29:46+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
@@ -76,6 +80,7 @@ log-collection-and-analysis,2024010036,leimu-6,Lab10,tiered,430,PASS,2026-11-19T
 log-collection-and-analysis,2024010038,azsx63,Lab10,tiered,412,PASS,2026-11-19T23:59:59+08:00,2026-11-12T10:31:38+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab10,tiered,428,PASS,2026-11-19T23:59:59+08:00,2026-11-12T23:30:32+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab10,tiered,475,PASS,2026-11-19T23:59:59+08:00,2026-11-20T20:01:14+08:00,72075,False,90,10.00,9.00,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab11,tiered,594,PASS,2026-11-27T00:00:00+08:00,2026-12-16T12:49:33+08:00,1687773,False,40,10.00,4.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab11,tiered,464,PASS,2026-11-27T00:00:00+08:00,2026-11-19T12:19:11+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab11,tiered,490,PASS,2026-11-27T00:00:00+08:00,2026-11-26T23:54:56+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab11,tiered,480,PASS,2026-11-27T00:00:00+08:00,2026-11-26T00:45:59+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
@@ -113,6 +118,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab11,tiered,477,PASS,2026-11
 log-collection-and-analysis,2024010038,azsx63,Lab11,tiered,450,PASS,2026-11-27T00:00:00+08:00,2026-11-19T09:28:06+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab11,tiered,465,PASS,2026-11-27T00:00:00+08:00,2026-11-19T12:37:58+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab11,tiered,528,PASS,2026-11-27T00:00:00+08:00,2026-12-07T12:33:45+08:00,909225,False,60,10.00,6.00,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab12,tiered,595,PASS,2026-12-11T00:00:00+08:00,2026-12-16T12:51:19+08:00,478279,False,75,10.00,7.50,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab12,tiered,494,PASS,2026-12-11T00:00:00+08:00,2026-12-03T08:25:34+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab12,tiered,524,PASS,2026-12-11T00:00:00+08:00,2026-12-07T11:01:57+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab12,tiered,561,PASS,2026-12-11T00:00:00+08:00,2026-12-10T20:09:31+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
@@ -120,6 +126,7 @@ log-collection-and-analysis,2024010004,wang-xingtong,Lab12,tiered,511,PASS,2026-
 log-collection-and-analysis,2024010005,2024010005ljn,Lab12,tiered,502,PASS,2026-12-11T00:00:00+08:00,2026-12-03T22:33:23+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010007,2024010007qlf,Lab12,tiered,506,PASS,2026-12-11T00:00:00+08:00,2026-12-03T09:38:46+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010008,hecheng-long,Lab12,tiered,533,PASS,2026-12-11T00:00:00+08:00,2026-12-09T13:14:00+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2024010010,StellarMelody,Lab12,tiered,581,PASS,2026-12-11T00:00:00+08:00,2026-12-15T23:39:24+08:00,430764,False,75,10.00,7.50,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010011,ShuBnana,Lab12,tiered,535,PASS,2026-12-11T00:00:00+08:00,2026-12-10T08:11:08+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010012,2024010012mym,Lab12,tiered,514,PASS,2026-12-11T00:00:00+08:00,2026-12-03T13:56:48+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010013,ma-siya,Lab12,tiered,505,PASS,2026-12-11T00:00:00+08:00,2026-12-10T08:14:15+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
@@ -148,6 +155,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab12,tiered,498,PASS,2026-12
 log-collection-and-analysis,2024010038,azsx63,Lab12,tiered,508,PASS,2026-12-11T00:00:00+08:00,2026-12-03T09:55:42+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab12,tiered,513,PASS,2026-12-11T00:00:00+08:00,2026-12-03T12:08:54+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab12,tiered,565,PASS,2026-12-11T00:00:00+08:00,2026-12-13T18:48:29+08:00,240509,False,75,10.00,7.50,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab13,tiered,596,PASS,2026-12-18T00:00:00+08:00,2026-12-16T13:14:05+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab13,tiered,542,PASS,2026-12-18T00:00:00+08:00,2026-12-10T09:07:24+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab13,tiered,562,PASS,2026-12-18T00:00:00+08:00,2026-12-10T22:13:52+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010004,wang-xingtong,Lab13,tiered,549,PASS,2026-12-18T00:00:00+08:00,2026-12-10T09:32:15+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
@@ -174,6 +182,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab13,tiered,540,PASS,2026-12
 log-collection-and-analysis,2024010038,azsx63,Lab13,tiered,543,PASS,2026-12-18T00:00:00+08:00,2026-12-10T09:11:19+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab13,tiered,553,PASS,2026-12-18T00:00:00+08:00,2026-12-10T09:54:56+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab13,tiered,564,PASS,2026-12-18T00:00:00+08:00,2026-12-13T18:29:08+08:00,0,False,100,10.00,10.00,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab2,legacy,583,PASS,2026-09-17T23:59:59+08:00,2026-12-16T10:57:08+08:00,7729029,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab2,legacy,0,BACKFILL,2026-09-17T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab2,legacy,0,BACKFILL,2026-09-17T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab2,legacy,431,PASS,2026-09-17T23:59:59+08:00,2026-11-13T21:00:36+08:00,4914037,False,,,,FINALIZED,2026-fall-v1
@@ -212,6 +221,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab2,legacy,0,BACKFILL,2026-0
 log-collection-and-analysis,2024010038,azsx63,Lab2,legacy,0,BACKFILL,2026-09-17T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab2,legacy,0,BACKFILL,2026-09-17T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab2,legacy,0,BACKFILL,2026-09-17T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab3,legacy,585,PASS,2026-09-24T23:59:59+08:00,2026-12-16T10:58:16+08:00,7124297,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab3,legacy,432,PASS,2026-09-24T23:59:59+08:00,2026-11-13T22:03:19+08:00,4313000,False,,,,FINALIZED,2026-fall-v1
@@ -220,6 +230,7 @@ log-collection-and-analysis,2024010005,2024010005ljn,Lab3,legacy,0,BACKFILL,2026
 log-collection-and-analysis,2024010007,2024010007qlf,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010008,hecheng-long,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010009,zyw-work,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2024010010,StellarMelody,Lab3,legacy,584,PASS,2026-09-24T23:59:59+08:00,2026-12-16T00:11:28+08:00,7085489,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010011,ShuBnana,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010012,2024010012mym,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010013,ma-siya,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -249,6 +260,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab3,legacy,0,BACKFILL,2026-0
 log-collection-and-analysis,2024010038,azsx63,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab3,legacy,0,BACKFILL,2026-09-24T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab4,legacy,586,PASS,2026-10-08T23:59:59+08:00,2026-12-16T10:58:18+08:00,5914699,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -257,6 +269,7 @@ log-collection-and-analysis,2024010005,2024010005ljn,Lab4,legacy,0,BACKFILL,2026
 log-collection-and-analysis,2024010007,2024010007qlf,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010008,hecheng-long,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010009,zyw-work,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2024010010,StellarMelody,Lab4,legacy,582,PASS,2026-10-08T23:59:59+08:00,2026-12-16T00:04:37+08:00,5875478,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010011,ShuBnana,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010012,2024010012mym,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010013,ma-siya,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -286,6 +299,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab4,legacy,0,BACKFILL,2026-1
 log-collection-and-analysis,2024010038,azsx63,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab4,legacy,0,BACKFILL,2026-10-08T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab5,legacy,587,PASS,2026-10-15T23:59:59+08:00,2026-12-16T10:58:20+08:00,5309901,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -323,6 +337,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab5,legacy,0,BACKFILL,2026-1
 log-collection-and-analysis,2024010038,azsx63,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab5,legacy,0,BACKFILL,2026-10-15T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab6,legacy,588,PASS,2026-10-22T23:59:59+08:00,2026-12-16T10:58:22+08:00,4705103,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -361,6 +376,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab6,legacy,0,BACKFILL,2026-1
 log-collection-and-analysis,2024010038,azsx63,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab6,legacy,0,BACKFILL,2026-10-22T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab7,legacy,590,PASS,2026-10-29T23:59:59+08:00,2026-12-16T12:40:30+08:00,4106431,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -399,6 +415,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab7,legacy,0,BACKFILL,2026-1
 log-collection-and-analysis,2024010038,azsx63,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab7,legacy,0,BACKFILL,2026-10-29T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab8,legacy,591,PASS,2026-11-05T23:59:59+08:00,2026-12-16T12:42:46+08:00,3501767,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
@@ -437,6 +454,7 @@ log-collection-and-analysis,2024010037,15924731868,Lab8,legacy,0,BACKFILL,2026-1
 log-collection-and-analysis,2024010038,azsx63,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010039,zou-yanmei,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024141036,yyyfischer,Lab8,legacy,0,BACKFILL,2026-11-05T23:59:59+08:00,,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Lab9,legacy,592,PASS,2026-11-12T23:59:59+08:00,2026-12-16T12:45:11+08:00,2897112,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Lab9,legacy,394,PASS,2026-11-12T23:59:59+08:00,2026-11-11T23:54:30+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Lab9,legacy,392,PASS,2026-11-12T23:59:59+08:00,2026-11-11T22:39:33+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Lab9,legacy,409,PASS,2026-11-12T23:59:59+08:00,2026-11-13T20:39:45+08:00,74386,False,,,,FINALIZED,2026-fall-v1
