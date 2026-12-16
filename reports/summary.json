@@ -2,105 +2,105 @@
   "assignments": {
     "Final": {
       "deadline": "2027-01-01T00:00:00+08:00",
-      "finalized": 3,
+      "finalized": 4,
       "mode": "strict",
-      "receipts": 3,
+      "receipts": 4,
       "scored": 0
     },
     "Lab1": {
       "deadline": "2026-09-10T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 37,
+      "receipts": 39,
       "scored": 0
     },
     "Lab10": {
       "deadline": "2026-11-19T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 38,
       "mode": "tiered",
-      "receipts": 37,
-      "scored": 37
+      "receipts": 38,
+      "scored": 38
     },
     "Lab11": {
       "deadline": "2026-11-27T00:00:00+08:00",
+      "finalized": 38,
+      "mode": "tiered",
+      "receipts": 38,
+      "scored": 38
+    },
+    "Lab12": {
+      "deadline": "2026-12-11T00:00:00+08:00",
       "finalized": 37,
       "mode": "tiered",
       "receipts": 37,
       "scored": 37
     },
-    "Lab12": {
-      "deadline": "2026-12-11T00:00:00+08:00",
-      "finalized": 35,
-      "mode": "tiered",
-      "receipts": 35,
-      "scored": 35
-    },
     "Lab13": {
       "deadline": "2026-12-18T00:00:00+08:00",
-      "finalized": 26,
+      "finalized": 27,
       "mode": "tiered",
-      "receipts": 26,
-      "scored": 26
+      "receipts": 27,
+      "scored": 27
     },
     "Lab2": {
       "deadline": "2026-09-17T23:59:59+08:00",
-      "finalized": 38,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 38,
+      "receipts": 39,
       "scored": 0
     },
     "Lab3": {
       "deadline": "2026-09-24T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 37,
+      "receipts": 39,
       "scored": 0
     },
     "Lab4": {
       "deadline": "2026-10-08T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 37,
+      "receipts": 39,
       "scored": 0
     },
     "Lab5": {
       "deadline": "2026-10-15T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 38,
       "mode": "legacy",
-      "receipts": 37,
+      "receipts": 38,
       "scored": 0
     },
     "Lab6": {
       "deadline": "2026-10-22T23:59:59+08:00",
-      "finalized": 38,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 38,
+      "receipts": 39,
       "scored": 0
     },
     "Lab7": {
       "deadline": "2026-10-29T23:59:59+08:00",
-      "finalized": 38,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 38,
+      "receipts": 39,
       "scored": 0
     },
     "Lab8": {
       "deadline": "2026-11-05T23:59:59+08:00",
-      "finalized": 38,
+      "finalized": 39,
       "mode": "legacy",
-      "receipts": 38,
+      "receipts": 39,
       "scored": 0
     },
     "Lab9": {
       "deadline": "2026-11-12T23:59:59+08:00",
-      "finalized": 37,
+      "finalized": 38,
       "mode": "legacy",
-      "receipts": 37,
+      "receipts": 38,
       "scored": 0
     }
   },
   "course_id": "log-collection-and-analysis",
   "errors": 0,
-  "generated_at": "2026-12-15T15:02:04.719831+00:00",
+  "generated_at": "2026-12-16T09:14:25.995362+00:00",
   "schema_version": 1
 }
