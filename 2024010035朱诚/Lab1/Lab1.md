@@ -24,8 +24,8 @@ VMware Workstation Pro 26H1 for Windows
 
 | 项目 | 你的填写内容 |
 | :--- | :--- |
-| 已安装的 VMware 完整版本号 | VMware Workstation Pro 26.0.0 build-25388281 |
-| 是否为教师指定版本 | 是（26H1，Windows 版） |
+| 已安装的 VMware 完整版本号 | VMware Workstation Pro 26H1（About 页显示 Version 26.0.0.25388281） |
+| 是否为教师指定版本 | 是，About 页显示 Product 为 VMware® Workstation Pro 26H1，与教师指定版本一致 |
 
 ![VMware 版本](imgs/lab1-vmware-version.png)
 
@@ -267,7 +267,7 @@ sudo tail -n 10 /var/log/syslog
 
 | 验收项目 | 合格标准 | 你的结论 |
 | :--- | :--- | :--- |
-| VMware 版本 | VMware Workstation Pro 26H1 for Windows | 合格（26.0.0 build-25388281，26H1） |
+| VMware 版本 | VMware Workstation Pro 26H1 for Windows | 合格（About 页 Product 为 VMware Workstation Pro 26H1，Version 26.0.0.25388281） |
 | Linux 版本 | Ubuntu 24.04 LTS Desktop amd64，安装介质为教师提供的 24.04.4 | 合格（24.04.4 LTS，x86_64，介质 24.04.4） |
 | 虚拟机联网 | 具有 IP 和默认路由，IP 联通与 DNS 解析正常 | 合格 |
 | 国内软件源 | 已换成国内镜像站，`sudo apt update` 成功 | 合格（清华 TUNA，无 Err/Failed） |
