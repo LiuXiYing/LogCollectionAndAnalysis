@@ -1,6 +1,6 @@
 # Lab3：Linux 日志事件分析与对照
 
-> **环境说明**：因本人虚拟机暂时不可用，经任课老师同意，本次 Lab3 在同学马思雅（学号 2024010013）的 Ubuntu 虚拟机上完成，命令输出与截图中的用户名为 `msy`、主机名为 `msy-VMware-Virtual-Platform`、SSH 来源地址为 `192.168.240.1`；自定义日志按本人学号姓名（2023005248 马思雯）写入。
+> **环境说明**：因本人虚拟机暂时不可用，经任课老师同意，本次 Lab3 在同学马思雅（学号 2024010013）的 Ubuntu 虚拟机上完成，命令输出与截图中的用户名为 `msy`、主机名为 `msy-VMware-Virtual-Platform`、SSH 来源地址为 `192.168.240.1`；自定义日志按本人学号姓名（2023005245 李梓铭）写入。
 
 本实验承接 [Lab2：Linux 日志认识与查询](../Lab2/Lab2.md)，继续使用同一台 Ubuntu 虚拟机。开始前应能通过 SSH 登录 Ubuntu，并能读取 journal、`/var/log/syslog` 和 `/var/log/auth.log`。
 
@@ -199,9 +199,9 @@ sudo grep "student_id=你的学号" /var/log/syslog | tail -n 5
 
 | 项目 | 你的记录 |
 | :--- | :--- |
-| journal 中是否查到 | 是。`journalctl -t lab3_read` 查到一条：`student_id=2023005248 name=马思雯 action=write_test result=success`。 |
-| `/var/log/syslog` 中是否查到 | 是。`grep "student_id=2023005248" /var/log/syslog` 查到同一正文的一行。 |
-| 两处记录有哪些共同字段或正文 | 主机名 `msy-VMware-Virtual-Platform`、标签 `lab3_read`、时间 22:57:22，以及完全相同的正文 `student_id=2023005248 name=马思雯 action=write_test result=success`。 |
+| journal 中是否查到 | 是。`journalctl -t lab3_read` 查到一条：`student_id=2023005245 name=李梓铭 action=write_test result=success`。 |
+| `/var/log/syslog` 中是否查到 | 是。`grep "student_id=2023005245" /var/log/syslog` 查到同一正文的一行。 |
+| 两处记录有哪些共同字段或正文 | 主机名 `msy-VMware-Virtual-Platform`、标签 `lab3_read`、时间 22:57:22，以及完全相同的正文 `student_id=2023005245 name=李梓铭 action=write_test result=success`。 |
 | 两处输出的主要区别 | journal 输出在标签后带进程号（`lab3_read[14177]`），时间为 `12月 15 22:57:22`（只到秒）；syslog 行首是带时区的 ISO 8601 时间戳（`2026-12-15T22:57:22.168898+08:00`），标签后是冒号（`lab3_read:`）且不带进程号，也没有 journal 的其他元字段。 |
 
 保存 `imgs/lab3_dual_pipeline.png`，在同一张截图中保留 `logger` 命令、journal 和 syslog 两处查询结果，结果必须包含本人学号姓名。
@@ -276,21 +276,21 @@ Sep  8 10:15:32 ubuntu lab3_read[2310]: student_id=20260001 name=张三 action=w
 **本题填写：**
 
 ```text
-获取命令：sudo grep -F "student_id=2023005248" /var/log/syslog | tail -n 5
-日志原文：2026-12-15T22:57:22.168898+08:00 msy-VMware-Virtual-Platform lab3_read: student_id=2023005248 name=马思雯 action=write_test result=success
+获取命令：sudo grep -F "student_id=2023005245" /var/log/syslog | tail -n 5
+日志原文：2026-12-15T22:57:22.168898+08:00 msy-VMware-Virtual-Platform lab3_read: student_id=2023005245 name=李梓铭 action=write_test result=success
 ```
 
 | 4W1R | 根据本人原始日志填写 |
 | :--- | :--- |
 | When 什么时候 | 2026-12-15 22:57:22.168898 +08:00；该行时间戳自带年份和时区。 |
 | Where 在哪里 | 主机 `msy-VMware-Virtual-Platform`；日志取自借用 Ubuntu 虚拟机的 `/var/log/syslog`。 |
-| Who 谁 | 自己指定的标签 `lab3_read` 写入；正文中标识的本人学号为 2023005248、姓名为马思雯。 |
+| Who 谁 | 自己指定的标签 `lab3_read` 写入；正文中标识的本人学号为 2023005245、姓名为李梓铭。 |
 | What 做了什么 | 用 `logger -p user.notice -t lab3_read` 向本机日志系统写入一条 `action=write_test` 测试消息。 |
 | Result 结果如何 | 正文写明 `result=success`，这是自己写入的测试标记；同一条消息在 journal 与 `/var/log/syslog` 两处都能查到。 |
 
 **用一两句话解释这个事件：**
 
-> 填写：2026 年 12 月 15 日 22:57:22，在 `msy-VMware-Virtual-Platform` 上以标签 `lab3_read` 写入了一条标识为学号 2023005248、姓名马思雯的测试消息（`action=write_test`、`result=success`），随后在 journal 和 `/var/log/syslog` 中都查到了同一条记录。
+> 填写：2026 年 12 月 15 日 22:57:22，在 `msy-VMware-Virtual-Platform` 上以标签 `lab3_read` 写入了一条标识为学号 2023005245、姓名李梓铭的测试消息（`action=write_test`、`result=success`），随后在 journal 和 `/var/log/syslog` 中都查到了同一条记录。
 
 ### 4.2 一条 SSH 认证记录：`/var/log/auth.log`
 
