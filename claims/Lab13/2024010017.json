@@ -1,0 +1,33 @@
+{
+  "assignment_id": "Lab13",
+  "course_id": "log-collection-and-analysis",
+  "created_at": "2026-12-17T11:20:56.649764+00:00",
+  "eligibility": "ELIGIBLE",
+  "eligibility_rule_version": "v1",
+  "event_at": "2026-12-17T11:18:27+00:00",
+  "files": [
+    {
+      "blob_sha": "0b1db87a416424860b2ac9622c1438f40b53444d",
+      "path": "2024010017陶正洪/Lab13/Lab13.md"
+    },
+    {
+      "blob_sha": "1dc79e6a2fb6baa654fa0ae2ab41b92a6ebeb6df",
+      "path": "2024010017陶正洪/Lab13/imgs/lab13-502-fault.png"
+    },
+    {
+      "blob_sha": "0c7f1f4587caae9a953ae95dcef8785e622c31e1",
+      "path": "2024010017陶正洪/Lab13/imgs/lab13-fix.png"
+    },
+    {
+      "blob_sha": "8514d15a4e5b0ec5f53673db092d77c0ce241711",
+      "path": "2024010017陶正洪/Lab13/imgs/lab13-logs-loki.png"
+    }
+  ],
+  "github_login": "TZH-lab",
+  "head_sha": "f91af66847e87ad1d0a06fb1a4e80712100877ab",
+  "pr_number": 670,
+  "schema_version": 1,
+  "source_workflow_run_id": 50040604815,
+  "student_id": "2024010017",
+  "verified_from": "trusted_gitHub_event_and_exact_sha"
+}
