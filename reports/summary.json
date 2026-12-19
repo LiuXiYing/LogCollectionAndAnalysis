@@ -2,9 +2,9 @@
   "assignments": {
     "Final": {
       "deadline": "2027-01-01T00:00:00+08:00",
-      "finalized": 17,
+      "finalized": 19,
       "mode": "strict",
-      "receipts": 17,
+      "receipts": 19,
       "scored": 0
     },
     "Lab1": {
@@ -30,17 +30,17 @@
     },
     "Lab12": {
       "deadline": "2026-12-11T00:00:00+08:00",
+      "finalized": 41,
+      "mode": "tiered",
+      "receipts": 41,
+      "scored": 41
+    },
+    "Lab13": {
+      "deadline": "2026-12-18T00:00:00+08:00",
       "finalized": 40,
       "mode": "tiered",
       "receipts": 40,
       "scored": 40
-    },
-    "Lab13": {
-      "deadline": "2026-12-18T00:00:00+08:00",
-      "finalized": 39,
-      "mode": "tiered",
-      "receipts": 39,
-      "scored": 39
     },
     "Lab2": {
       "deadline": "2026-09-17T23:59:59+08:00",
@@ -101,6 +101,6 @@
   },
   "course_id": "log-collection-and-analysis",
   "errors": 0,
-  "generated_at": "2026-12-18T23:46:35.823654+00:00",
+  "generated_at": "2026-12-19T23:03:00.714448+00:00",
   "schema_version": 1
 }
