@@ -16,24 +16,24 @@
     },
     "Lab10": {
       "deadline": "2026-11-19T23:59:59+08:00",
-      "finalized": 42,
+      "finalized": 43,
       "mode": "tiered",
-      "receipts": 42,
-      "scored": 42
+      "receipts": 43,
+      "scored": 43
     },
     "Lab11": {
       "deadline": "2026-11-27T00:00:00+08:00",
+      "finalized": 43,
+      "mode": "tiered",
+      "receipts": 43,
+      "scored": 43
+    },
+    "Lab12": {
+      "deadline": "2026-12-11T00:00:00+08:00",
       "finalized": 42,
       "mode": "tiered",
       "receipts": 42,
       "scored": 42
-    },
-    "Lab12": {
-      "deadline": "2026-12-11T00:00:00+08:00",
-      "finalized": 41,
-      "mode": "tiered",
-      "receipts": 41,
-      "scored": 41
     },
     "Lab13": {
       "deadline": "2026-12-18T00:00:00+08:00",
@@ -93,14 +93,14 @@
     },
     "Lab9": {
       "deadline": "2026-11-12T23:59:59+08:00",
-      "finalized": 42,
+      "finalized": 43,
       "mode": "legacy",
-      "receipts": 42,
+      "receipts": 43,
       "scored": 0
     }
   },
   "course_id": "log-collection-and-analysis",
   "errors": 0,
-  "generated_at": "2026-12-24T01:13:11.348691+00:00",
+  "generated_at": "2026-12-24T01:13:56.874752+00:00",
   "schema_version": 1
 }

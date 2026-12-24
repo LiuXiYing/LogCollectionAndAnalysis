@@ -1,0 +1,12 @@
+{
+  "action": "manual_merge_backfill",
+  "assignment_id": "Lab10",
+  "at": "2026-12-24T01:13:56.851382+00:00",
+  "head_sha": "711b15418ffbcba25ed1913c586fca53eee12450",
+  "merge_commit_sha": "59d0e6107543fe22314c30acc063e3d445535fdc",
+  "merged_at": "2026-11-12T10:53:37+08:00",
+  "merged_by": "LiuXiYing",
+  "pr_number": 420,
+  "reason": "教师手工合并 PR，自动审核未生成收据，按实际合并记录补齐",
+  "student_id": "2024010037"
+}
