@@ -1,0 +1,30 @@
+{
+  "anomalies": [],
+  "checked": 0,
+  "finalized": 0,
+  "generated_at": "2026-12-24T01:13:16.393448+00:00",
+  "missing_receipts": [
+    {
+      "assignment_id": "Lab12",
+      "mode": "tiered",
+      "student_id": "2024010009"
+    },
+    {
+      "assignment_id": "Lab11",
+      "mode": "tiered",
+      "student_id": "2024010032"
+    },
+    {
+      "assignment_id": "Lab9",
+      "mode": "legacy",
+      "student_id": "2024010037"
+    },
+    {
+      "assignment_id": "Lab10",
+      "mode": "tiered",
+      "student_id": "2024010037"
+    }
+  ],
+  "pending": [],
+  "revoked": 2
+}
