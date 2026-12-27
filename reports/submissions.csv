@@ -1,4 +1,6 @@
 ﻿course_id,student_id,github_login,assignment_id,mode,pr_number,review_status,deadline,effective_submission_at,late_seconds,grace_applied,cap_percent,max_points,awarded_points,record_status,rule_version
+log-collection-and-analysis,2023005133,Faye1121,Final,strict,702,PASS,2027-01-01T00:00:00+08:00,2026-12-28T00:52:30+08:00,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2023005248,masiwen0612,Final,strict,701,PASS,2027-01-01T00:00:00+08:00,2026-12-27T17:03:40+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Final,strict,654,PASS,2027-01-01T00:00:00+08:00,2026-12-17T12:34:21+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010002,HUUUI-W,Final,strict,685,PASS,2027-01-01T00:00:00+08:00,2026-12-20T22:04:35+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010003,sn0507love,Final,strict,650,PASS,2027-01-01T00:00:00+08:00,2026-12-17T10:38:45+08:00,0,False,,,,FINALIZED,2026-fall-v1
