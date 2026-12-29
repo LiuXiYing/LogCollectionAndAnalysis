@@ -1,4 +1,5 @@
 ﻿course_id,student_id,github_login,assignment_id,mode,pr_number,review_status,deadline,effective_submission_at,late_seconds,grace_applied,cap_percent,max_points,awarded_points,record_status,rule_version
+log-collection-and-analysis,2023005103,lixingtai011,Final,strict,704,PASS,2027-01-01T00:00:00+08:00,2026-12-28T19:50:41+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2023005133,Faye1121,Final,strict,702,PASS,2027-01-01T00:00:00+08:00,2026-12-28T00:52:30+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2023005248,masiwen0612,Final,strict,701,PASS,2027-01-01T00:00:00+08:00,2026-12-27T17:03:40+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010001,zyx-1-Orla,Final,strict,654,PASS,2027-01-01T00:00:00+08:00,2026-12-17T12:34:21+08:00,0,False,,,,FINALIZED,2026-fall-v1
@@ -18,9 +19,11 @@ log-collection-and-analysis,2024010019,lxt2024010019,Final,strict,647,PASS,2027-
 log-collection-and-analysis,2024010020,QS666NB,Final,strict,645,PASS,2027-01-01T00:00:00+08:00,2026-12-17T08:47:24+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010021,lllllshanna,Final,strict,686,PASS,2027-01-01T00:00:00+08:00,2026-12-21T12:06:02+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010023,wei-wei-link,Final,strict,688,PASS,2027-01-01T00:00:00+08:00,2026-12-21T13:11:25+08:00,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2024010024,s2-ops,Final,strict,705,PASS,2027-01-01T00:00:00+08:00,2026-12-28T20:13:34+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010025,hakiii123,Final,strict,569,PASS,2027-01-01T00:00:00+08:00,2026-12-14T17:06:16+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010026,luyonglin,Final,strict,651,PASS,2027-01-01T00:00:00+08:00,2026-12-17T10:44:59+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010027,L2006105,Final,strict,653,PASS,2027-01-01T00:00:00+08:00,2026-12-17T11:41:21+08:00,0,False,,,,FINALIZED,2026-fall-v1
+log-collection-and-analysis,2024010028,li5303,Final,strict,703,PASS,2027-01-01T00:00:00+08:00,2026-12-28T16:04:59+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010029,Aurora-57,Final,strict,679,PASS,2027-01-01T00:00:00+08:00,2026-12-18T15:06:44+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010030,YangLi-0612,Final,strict,566,PASS,2027-01-01T00:00:00+08:00,2026-12-13T23:31:11+08:00,0,False,,,,FINALIZED,2026-fall-v1
 log-collection-and-analysis,2024010031,zx469,Final,strict,700,PASS,2027-01-01T00:00:00+08:00,2026-12-24T19:34:51+08:00,0,False,,,,FINALIZED,2026-fall-v1
