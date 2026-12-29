@@ -2,9 +2,9 @@
   "assignments": {
     "Final": {
       "deadline": "2027-01-01T00:00:00+08:00",
-      "finalized": 33,
+      "finalized": 36,
       "mode": "strict",
-      "receipts": 33,
+      "receipts": 36,
       "scored": 0
     },
     "Lab1": {
@@ -101,6 +101,6 @@
   },
   "course_id": "log-collection-and-analysis",
   "errors": 0,
-  "generated_at": "2026-12-27T23:53:31.682499+00:00",
+  "generated_at": "2026-12-29T03:03:27.387691+00:00",
   "schema_version": 1
 }
